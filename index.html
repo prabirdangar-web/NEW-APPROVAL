@@ -337,6 +337,24 @@
         <input type="file" id="jsonFile" accept=".json,application/json" style="display:none" onchange="importJson(this)">
     </div>
 
+    <div style="margin-top:16px;padding:14px;border:1px solid var(--border-color);border-radius:8px;background:#f8fafc;">
+        <h3 style="margin-top:0;border:0;padding:0;">Saved Teacher Records (Cloud)</h3>
+        <div class="grid-inputs" style="margin-bottom:10px;">
+            <div class="form-group">
+                <label for="rec_select">Saved Teacher</label>
+                <select id="rec_select" onchange="loadApptRecordBySelect()"><option value="">-- Select Saved Teacher --</option></select>
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:0;">
+            <button type="button" class="btn-generate" onclick="saveApptRecord()">💾 Save Teacher</button>
+            <button type="button" class="btn-generate" onclick="loadApptRecord()">📂 Load Teacher</button>
+            <button type="button" class="btn-generate" onclick="newApptRecord()">➕ New Teacher</button>
+            <button type="button" style="background:#b91c1c;color:#fff;" onclick="deleteApptRecord()">🗑 Delete</button>
+        </div>
+        <div id="rec_count" style="margin-top:8px;font-size:0.85rem;color:#475569;"></div>
+        <div id="rec_status" style="margin-top:4px;font-weight:700;font-size:0.9rem;"></div>
+    </div>
+
     <div id="specialEdSection" style="display:none;">
     <h3>Special Education Appointment Particulars</h3>
     <div class="grid-inputs">
@@ -1362,6 +1380,44 @@
     </div>
 </div>
 
+
+<div id="syncStatus" class="no-print" style="position:fixed;bottom:10px;right:10px;background:#0f172a;color:#fff;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;z-index:999;box-shadow:0 2px 6px rgba(0,0,0,.2);">Connecting…</div>
+
+<div id="authPanel" class="no-print" style="position:fixed;top:8px;right:8px;z-index:99999;">
+  <button id="authToggleBtn" type="button" onclick="toggleAuthPanel(event)" style="width:36px;height:36px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">🔒</button>
+  <div id="authDropdown" style="display:none;position:absolute;top:42px;right:0;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:12px;width:190px;max-width:calc(100vw - 20px);box-sizing:border-box;">
+    <div id="authLoggedOut">
+      <div style="font-weight:700;margin-bottom:6px;">🔒 View Only Mode</div>
+      <input type="email" id="authEmail" placeholder="Admin email" style="width:100%;margin-bottom:5px;padding:5px;font-size:11px;border:1px solid #cbd5e1;border-radius:4px;box-sizing:border-box;">
+      <input type="password" id="authPass" placeholder="Password" style="width:100%;margin-bottom:5px;padding:5px;font-size:11px;border:1px solid #cbd5e1;border-radius:4px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')adminLogin();">
+      <button type="button" class="btn-generate" style="width:100%;padding:7px;font-size:11px;" onclick="adminLogin()">Login to Edit</button>
+      <div id="authError" style="color:#b91c1c;font-size:10.5px;margin-top:4px;"></div>
+    </div>
+    <div id="authLoggedIn" style="display:none;">
+      <div id="authRoleMsg" style="font-weight:700;margin-bottom:6px;color:#065f46;"></div>
+      <button type="button" style="width:100%;padding:7px;font-size:11px;background:#b91c1c;color:#fff;" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCiqQFsnbSi6eCgUI_W3NTybzIkRmCI_54",
+    authDomain: "tfhs-portal.firebaseapp.com",
+    projectId: "tfhs-portal",
+    storageBucket: "tfhs-portal.firebasestorage.app",
+    messagingSenderId: "316041012204",
+    appId: "1:316041012204:web:c0b52bc796c5ac173716c9"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+  const apptDocRef = db.collection('tfhs').doc('appointmentRecords');
+</script>
+
 <script>
     const matrixData = {
         1: [17000, 17500, 18000, 18500, 19100, 19700, 20300, 20900, 21500, 22100, 22800, 23500],
@@ -2185,7 +2241,7 @@
 
     function formFields() {
         return [...document.querySelectorAll('.container.no-print input[id], .container.no-print select[id], .container.no-print textarea[id]')]
-            .filter(e => e.type !== 'file' && !e.id.startsWith('encl_'));
+            .filter(e => e.type !== 'file' && !e.id.startsWith('encl_') && !e.id.startsWith('rec_'));
     }
 
     function exportJson() {
@@ -2311,6 +2367,192 @@
         window.print();
         restoreAllPrintDisplays();
     }
+</script>
+
+<script>
+/* ---------- TEACHER-WISE CLOUD SAVE / LOAD (same method as sb.html, Firestore tfhs/appointmentRecords) ---------- */
+const APPT_LOCAL_KEY = 'TFHS_APPOINTMENT_RECORDS_V1';   // offline fallback cache only
+let apptRecordsCache = {};
+let apptLastSynced = {};     // teacher key -> JSON string as last known on the server
+let apptIsAdmin = false;
+let apptUserRole = null;
+let apptUnsub = null;
+const APPT_EDIT_ROLES = ['admin'];                      // must match the Firestore rules (/tfhs is admin-only)
+const APPT_SIZE_LIMIT = 900000;                         // Firestore hard limit is 1 MiB per document
+
+function setSyncStatus(text, color){ const el = document.getElementById('syncStatus'); if(el){ el.textContent = text; el.style.background = color || '#0f172a'; } }
+function recMsg(text, ok){ const s = document.getElementById('rec_status'); if(s){ s.style.color = ok ? '#065f46' : '#b91c1c'; s.textContent = text; } }
+function toggleAuthPanel(e){ if(e) e.stopPropagation(); const d = document.getElementById('authDropdown'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; }
+document.addEventListener('click', e => { const p = document.getElementById('authPanel'); if(p && !p.contains(e.target)) document.getElementById('authDropdown').style.display = 'none'; });
+
+auth.onAuthStateChanged(async (user) => {
+  apptUserRole = null; apptIsAdmin = false;
+  const loggedIn = !!user && !user.isAnonymous;
+  if(loggedIn){
+    try{ const snap = await db.collection('users').doc(user.uid).get(); apptUserRole = snap.exists ? (snap.data().role || null) : null; }
+    catch(e){ console.error('Role lookup failed:', e); }
+    apptIsAdmin = APPT_EDIT_ROLES.includes(apptUserRole);
+  }
+  startApptSync();
+  document.getElementById('authLoggedOut').style.display = loggedIn ? 'none' : '';
+  document.getElementById('authLoggedIn').style.display = loggedIn ? '' : 'none';
+  const msg = document.getElementById('authRoleMsg');
+  if(msg){
+    if(apptIsAdmin){ msg.style.color = '#065f46'; msg.textContent = '✅ Editing enabled (role: ' + apptUserRole + ')'; }
+    else { msg.style.color = '#b45309'; msg.textContent = '⚠ Logged in, but role "' + (apptUserRole || 'none') + '" cannot edit. Only role admin can view/save.'; }
+  }
+  const btn = document.getElementById('authToggleBtn');
+  if(btn){ btn.textContent = apptIsAdmin ? '✅' : (loggedIn ? '⚠' : '🔒'); btn.style.borderColor = apptIsAdmin ? '#065f46' : (loggedIn ? '#b45309' : '#cbd5e1'); }
+});
+function adminLogin(){
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPass').value;
+  const errEl = document.getElementById('authError'); errEl.textContent = '';
+  auth.signInWithEmailAndPassword(email, pass).then(() => { document.getElementById('authDropdown').style.display = 'none'; })
+    .catch(() => { errEl.textContent = 'Login failed: incorrect email or password.'; });
+}
+function adminLogout(){ auth.signOut(); }
+
+function apptSnapshotSynced(records){
+  const m = {}; Object.keys(records || {}).forEach(k => { try{ m[k] = JSON.stringify(records[k]); }catch(e){} });
+  apptLastSynced = m;
+}
+function apptDescribeError(err){
+  const c = err && err.code;
+  if(c === 'permission-denied') return 'Blocked by Firestore rules (your role: ' + (apptUserRole || 'none') + '). Login with the admin account.';
+  if(c === 'unavailable') return 'No internet / Firebase unreachable. Data kept locally.';
+  if(c === 'unauthenticated') return 'Not logged in.';
+  return (err && err.message) ? err.message : 'Unknown error';
+}
+
+/* real-time cloud sync of all saved appointment records */
+function startApptSync(){
+  if(apptUnsub){ try{ apptUnsub(); }catch(e){} apptUnsub = null; }
+  apptUnsub = apptDocRef.onSnapshot((snap) => {
+    if(snap.exists && snap.data().records && typeof snap.data().records === 'object'){
+      apptRecordsCache = snap.data().records;
+      try{ localStorage.setItem(APPT_LOCAL_KEY, JSON.stringify(apptRecordsCache)); }catch(e){}
+      apptSnapshotSynced(apptRecordsCache);
+    } else { apptRecordsCache = {}; apptSnapshotSynced({}); }
+    if(!snap.metadata.hasPendingWrites) setSyncStatus('☁ Synced', '#065f46');
+    refreshApptList();
+  }, (err) => {
+    console.error('Firestore sync error, using local cache:', err);
+    setSyncStatus(err && err.code === 'permission-denied' ? '🔒 Login as admin to view/save' : '⚠ Offline (local only)', '#b45309');
+    try{ const raw = localStorage.getItem(APPT_LOCAL_KEY); apptRecordsCache = raw ? JSON.parse(raw) : {}; }catch(e){ apptRecordsCache = {}; }
+    refreshApptList();
+  });
+}
+
+function apptKey(name){ return String(name || '').trim().replace(/\s+/g, ' ').toUpperCase(); }
+
+function collectApptState(){
+  const fields = {};
+  formFields().forEach(e => fields[e.id] = e.type === 'checkbox' ? e.checked : e.value);
+  return {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    staffName: (fields.staffName || '').trim(),
+    fields,
+    enclosures: JSON.parse(JSON.stringify(currentEnclosureList || []))
+  };
+}
+
+/* per-teacher diff saving: only changed/removed teachers are written, others are never overwritten */
+function setApptRecords(records){
+  try{ records = JSON.parse(JSON.stringify(records)); }catch(e){}
+  apptRecordsCache = records;
+  try{ localStorage.setItem(APPT_LOCAL_KEY, JSON.stringify(records)); }catch(e){}
+  const fail = (why) => {
+    setSyncStatus('⚠ Save failed - tap to retry', '#b91c1c');
+    const el = document.getElementById('syncStatus'); if(el) el.title = why;
+    recMsg('✗ NOT saved to cloud: ' + why, false);
+    return false;
+  };
+  if(!apptIsAdmin) return Promise.resolve(fail('Login with the admin account first.'));
+  const changed = {}, deleted = []; let total = 0;
+  Object.keys(records).forEach(k => { const j = JSON.stringify(records[k]); total += j.length; if(apptLastSynced[k] !== j) changed[k] = records[k]; });
+  Object.keys(apptLastSynced).forEach(k => { if(!(k in records)) deleted.push(k); });
+  const changedKeys = Object.keys(changed);
+  if(!changedKeys.length && !deleted.length){ setSyncStatus('☁ Synced', '#065f46'); return Promise.resolve(true); }
+  if(total > APPT_SIZE_LIMIT) return Promise.resolve(fail('Shared document is nearly 1 MB (Firestore limit). Export a backup and split the data.'));
+  setSyncStatus('☁ Saving…', '#1e3a8a');
+  const now = new Date().toISOString();
+  let chain = Promise.resolve();
+  if(changedKeys.length) chain = chain.then(() => apptDocRef.set({ records: changed, updatedAt: now }, { merge: true }));
+  if(deleted.length) chain = chain.then(() => {
+    const args = [];
+    deleted.forEach(k => { args.push(new firebase.firestore.FieldPath('records', k), firebase.firestore.FieldValue.delete()); });
+    args.push('updatedAt', now);
+    return apptDocRef.update(...args);
+  });
+  return chain.then(() => {
+    changedKeys.forEach(k => { apptLastSynced[k] = JSON.stringify(changed[k]); });
+    deleted.forEach(k => { delete apptLastSynced[k]; });
+    setSyncStatus('☁ Synced', '#065f46');
+    const el = document.getElementById('syncStatus'); if(el) el.title = '';
+    return true;
+  }).catch((err) => { console.error('Firestore save failed:', err); return fail(apptDescribeError(err)); });
+}
+(function(){
+  const el = document.getElementById('syncStatus');
+  if(el){ el.style.cursor = 'pointer'; el.addEventListener('click', () => { if(/failed/i.test(el.textContent)) saveApptRecord(false); }); }
+  window.addEventListener('online', () => { const e = document.getElementById('syncStatus'); if(e && /failed/i.test(e.textContent)) saveApptRecord(false); });
+})();
+
+function refreshApptList(selectKey){
+  const sel = document.getElementById('rec_select'); if(!sel) return;
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const names = Object.keys(apptRecordsCache).sort((a,b) => a.localeCompare(b, 'en'));
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">-- Select Saved Teacher --</option>' +
+    names.map(k => '<option value="' + esc(k) + '">' + esc(apptRecordsCache[k].staffName || k) + '</option>').join('');
+  if(selectKey && apptRecordsCache[selectKey]) sel.value = selectKey;
+  else if(prev && apptRecordsCache[prev]) sel.value = prev;
+  const c = document.getElementById('rec_count');
+  if(c) c.textContent = names.length + ' teacher record' + (names.length === 1 ? '' : 's') + ' saved in the shared cloud database.';
+}
+
+function saveApptRecord(showMessage = true){
+  if(!apptIsAdmin){ recMsg('Please log in as admin to save.', false); return null; }
+  try{
+    const data = collectApptState();
+    const key = apptKey(data.staffName);
+    if(!key){ recMsg('Enter Teacher Name before saving.', false); return null; }
+    const existed = !!apptRecordsCache[key];
+    const records = apptRecordsCache;
+    records[key] = data;
+    setApptRecords(records).then(ok => { if(ok && showMessage) recMsg('✓ ' + (existed ? 'Updated' : 'Saved') + ' teacher: ' + data.staffName, true); });
+    refreshApptList(key);
+    return data;
+  }catch(err){ recMsg('Save failed: ' + err.message, false); return null; }
+}
+function loadApptRecordByKey(key){
+  try{
+    if(!apptRecordsCache[key]) throw new Error('Teacher record not found.');
+    applyData(apptRecordsCache[key]);
+    refreshApptList(key);
+    recMsg('✓ Teacher data loaded successfully.', true);
+  }catch(err){ recMsg('Load failed: ' + err.message, false); }
+}
+function loadApptRecord(){ const k = document.getElementById('rec_select').value; if(!k){ recMsg('Select a saved teacher first.', false); return; } loadApptRecordByKey(k); }
+function loadApptRecordBySelect(){ const k = document.getElementById('rec_select').value; if(k) loadApptRecordByKey(k); }
+function deleteApptRecord(){
+  if(!apptIsAdmin){ recMsg('Please log in as admin to delete.', false); return; }
+  const k = document.getElementById('rec_select').value;
+  if(!k){ recMsg('Select a saved teacher first.', false); return; }
+  const name = apptRecordsCache[k] && apptRecordsCache[k].staffName || k;
+  if(!confirm('Delete saved data for ' + name + '?')) return;
+  const records = apptRecordsCache; delete records[k];
+  setApptRecords(records).then(ok => { if(ok) recMsg('✓ Deleted teacher: ' + name, true); });
+  refreshApptList();
+}
+function newApptRecord(){
+  if(!confirm('Clear the current form to enter a new teacher? Saved teacher records will remain safe.')) return;
+  applyData({ fields: {}, enclosures: null });   // clears personal fields, keeps the school/office defaults
+  document.getElementById('rec_select').value = '';
+  recMsg('✓ New teacher form ready. Existing saved records are unchanged.', true);
+}
 </script>
 
 </body>
