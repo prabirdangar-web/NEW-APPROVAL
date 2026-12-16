@@ -326,8 +326,37 @@
             <select id="appType" onchange="handleAppTypeChange(); updateAllForms();">
                 <option value="fresh" selected>Fresh Appointment (Direct Entry under ROPA-19)</option>
                 <option value="existing">In-Service / Transfer (ROPA-19 Progression)</option>
+                <option value="special_ed">Special Education Teacher (New Appointment, W.P.(C) 132/2016)</option>
             </select>
         </div>
+    </div>
+
+    <div class="btn-group">
+        <button type="button" class="btn-generate" onclick="exportJson()">Export JSON</button>
+        <button type="button" class="btn-generate" onclick="document.getElementById('jsonFile').click()">Import JSON</button>
+        <input type="file" id="jsonFile" accept=".json,application/json" style="display:none" onchange="importJson(this)">
+    </div>
+
+    <div id="specialEdSection" style="display:none;">
+    <h3>Special Education Appointment Particulars</h3>
+    <div class="grid-inputs">
+<div class="form-group"><label for="rciRegNo">RCI Registration / Roll No.</label><input type="text" id="rciRegNo" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="rciBarcode">RCI Barcode</label><input type="text" id="rciBarcode" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="category">Category</label><input type="text" id="category" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="eduQual">Educational Qualification</label><input type="text" id="eduQual" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="profQual">Professional Qualification</label><input type="text" id="profQual" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="prevCircle">Previous Posting (Circle / Mission)</label><input type="text" id="prevCircle" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="udiseCode">School UDISE Code</label><input type="text" id="udiseCode" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="schoolCircle">School Circle</label><input type="text" id="schoolCircle" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="vacancyCode">Vacancy Code</label><input type="text" id="vacancyCode" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="vacancyDetails">Vacancy Details</label><input type="text" id="vacancyDetails" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="courtOrderRef">Court Order Reference</label><input type="text" id="courtOrderRef" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="apptIssueDate">Appointment Issue Date</label><input type="date" id="apptIssueDate" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="joinDays">Joining Time Allowed (working days)</label><input type="number" id="joinDays" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="holidayList">Holidays to skip (YYYY-MM-DD, comma separated)</label><input type="text" id="holidayList" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="confirmRule">Confirmation Rule</label><input type="text" id="confirmRule" oninput="updateAllForms()"></div>
+    </div>
+    <div id="joinDeadlineNote" class="rule-badge"></div>
     </div>
 
     <!-- SECTION 2: EMPLOYEE, SCHOOL & FILE COVER CONTACT PARTICULARS -->
@@ -648,6 +677,9 @@
         </div>
     </div>
 
+    <div class="grid-inputs"><div class="form-group"><label for="postNature">Nature of Post (printed as "against a ___ post")</label><input value="Permanent" type="text" id="postNature" oninput="updateAllForms()"></div>
+</div>
+
     <!-- SECTION 7: ACADEMIC QUALIFICATIONS -->
     <h3>7. Academic Qualifications Data Entry</h3>
     <table class="qual-table">
@@ -701,6 +733,7 @@
             <select id="enclPresetSelect" onchange="loadEnclosurePreset(); updateAllForms();">
                 <option value="standard" selected>Standard General Appointment (18 Enclosures)</option>
                 <option value="supreme_court">Supreme Court Order (03/04/2025) Rejoining Case (14 Enclosures)</option>
+                <option value="special_ed">Special Education Teacher Appointment</option>
                 <option value="custom">Custom Editable Selection</option>
             </select>
         </div>
@@ -835,7 +868,7 @@
         <p style="font-size: 0.98rem; font-weight: bold; margin-bottom: 12px;">Sir,</p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 12px;">
-            In connection with the subject stated above I do hereby submit the necessary papers for approval of appointment in favour of <strong class="printAppName">Swapna Mahanti</strong> w.e.f. <strong class="printAppDoj">24-02-2021</strong> who has been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a Permanent post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span> .
+            In connection with the subject stated above I do hereby submit the necessary papers for approval of appointment in favour of <strong class="printAppName">Swapna Mahanti</strong> w.e.f. <strong class="printAppDoj">24-02-2021</strong> who has been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span> .
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 12px;">
@@ -911,7 +944,7 @@
         <p style="font-size: 1rem; font-weight: bold; margin-bottom: 15px;">Sir,</p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 15px;">
-            In connection with the subject stated above I beg to inform you that <strong class="printAppName">Swapna Mahanti</strong> has been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a Permanent post in this school ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span>. It may be mentioned for your kind information that <span class="printPronounSubj">she</span> has joined in this school to the said post on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> and <span class="printPronounPoss">her</span> joining has been accepted by <span class="printAdminAuthorityWithArticle">the Administrator</span> Vide <span class="printAdminOrderNo">Administrator Order No. 209 dated 27.09.2021</span> .
+            In connection with the subject stated above I beg to inform you that <strong class="printAppName">Swapna Mahanti</strong> has been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post in this school ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span>. It may be mentioned for your kind information that <span class="printPronounSubj">she</span> has joined in this school to the said post on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> and <span class="printPronounPoss">her</span> joining has been accepted by <span class="printAdminAuthorityWithArticle">the Administrator</span> Vide <span class="printAdminOrderNo">Administrator Order No. 209 dated 27.09.2021</span> .
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 15px;">
@@ -919,7 +952,7 @@
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 30px;">
-            Now you are requested for taking necessary arrangements so as to accept, approve and finalize the profile of <strong class="printAppName">Swapna Mahanti</strong>;<strong class="printDesignation">Assistant Teacher</strong> Ref : iosms Employee Code : <strong class="printIosmsCode">NCIZ8216</strong> which has been duly transferred from <span class="printPronounPoss">her</span> earlier school .
+            Now you are requested for taking necessary arrangements so as to accept, approve and finalize the profile of <strong class="printAppName">Swapna Mahanti</strong>;<strong class="printDesignation">Assistant Teacher</strong> Ref : iosms Employee Code : <strong class="printIosmsCode">NCIZ8216</strong> <span class="printTransferClause">which has been duly transferred from <span class="printPronounPoss">her</span> earlier school .</span>
         </p>
 
         <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
@@ -959,7 +992,7 @@
         <p style="font-size: 1rem; font-weight: bold; margin-bottom: 15px;">Sir/Madam,</p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 20px;">
-            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span> I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> against a Permanent post.
+            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span> I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> against a <span class="printPostNature">Permanent</span> post.
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 30px;">
@@ -1015,7 +1048,7 @@
                                 <strong>1 (a)</strong> Whether a case of appointment in a permanent vacancy consequent upon the retirement / resignation / transfer of a teacher
                             </td>
                             <td style="border-left: 1px solid #000 !important;">
-                                : Permanent ; <span class="printVacancyFormattedClause"></span>
+                                : <span class="printPostNature">Permanent</span> ; <span class="printVacancyFormattedClause"></span>
                             </td>
                         </tr>
                         <tr style="border-bottom: 1px solid #000;">
@@ -1101,7 +1134,7 @@
             </tr>
             <tr>
                 <td><strong>9</strong> Nature of vacancy in which appointed: Name of the teacher, designation, pay etc., in whose place appointed.</td>
-                <td>: Permanent ; <span class="printVacancyFormattedClause"></span> ; Level of Pay :<strong class="printAppPayLevelStr"></strong> as per ROPA-19 Pay Scale and other admissible allowances.</td>
+                <td>: <span class="printPostNature">Permanent</span> ; <span class="printVacancyFormattedClause"></span> ; Level of Pay :<strong class="printAppPayLevelStr"></strong> as per ROPA-19 Pay Scale and other admissible allowances.</td>
             </tr>
 
             <!-- POINT 10 STRUCTURED VIA INNER SUB-TABLE FOR PERFECT ALIGNMENT -->
@@ -1138,7 +1171,7 @@
 
             <tr>
                 <td><strong>11</strong> Condition, if any, of appointment</td>
-                <td>: N.A.</td>
+                <td>: <span class="printCondition">N.A.</span></td>
             </tr>
             <tr>
                 <td><strong>12</strong> Signature of the teacher appointed</td>
@@ -1252,11 +1285,11 @@
         </div>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 12px;">
-            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Son /Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a Permanent post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span>.
+            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Son /Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span>.
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 25px;">
-            Release Order, LPC from <span class="printPronounPoss">her</span> previous school <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span> and other Related papers along with Joining report are being placed for taking necessary steps for approval of <span class="printPronounPoss">her</span> joining and also approval of <span class="printPronounPoss">her</span> appointment in this school to the said post w.e.f. <strong class="printAppDoj">24-02-2021</strong> from the end of the D.I./S (SE), <span class="printDiDistrict">Bankura</span>.
+            <span class="printRelDocs">Release Order, LPC from <span class="printPronounPoss">her</span> previous school <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span></span> and other Related papers along with Joining report are being placed for taking necessary steps for approval of <span class="printPronounPoss">her</span> joining and also approval of <span class="printPronounPoss">her</span> appointment in this school to the said post w.e.f. <strong class="printAppDoj">24-02-2021</strong> from the end of the D.I./S (SE), <span class="printDiDistrict">Bankura</span>.
         </p>
 
         <div style="display: flex; justify-content: flex-end; margin-bottom: 25px;">
@@ -1278,11 +1311,11 @@
             </div>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 12px;">
-                As per HOI report in connection with the approval of appointment in favour of <strong class="printAppName">Swapna Mahanti</strong>; <strong class="printDesignation">Assistant Teacher</strong> of this school and thereafter verification of Release Order, LPC from <span class="printPronounPoss">her</span> previous school <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span> and other related records it is observed that <span class="printPronounSubj">she</span> has been duly appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> in <span class="printAcademicGroup">Language Group</span> [ Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> ] in <span class="printMediumLang">Bengali Medium</span> against a Permanent post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span> In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>.
+                As per HOI report in connection with the approval of appointment in favour of <strong class="printAppName">Swapna Mahanti</strong>; <strong class="printDesignation">Assistant Teacher</strong> of this school and thereafter verification of <span class="printRelDocs">Release Order, LPC from <span class="printPronounPoss">her</span> previous school <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span></span> and other related records it is observed that <span class="printPronounSubj">she</span> has been duly appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> in <span class="printAcademicGroup">Language Group</span> [ Subject -<span class="printSubjectName">Physics</span> ,Academic Section: <span class="printAcademicSection">Upper Primary Level</span> ] in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post ; <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]</span> In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>.
             </p>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 12px;">
-                <span class="printPronounPossCap">Her</span> Release order, LPC from <span class="printPronounPoss">her</span> previous school - <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span> and other related papers along with Joining report placed by the <span class="printHoiDesignation">HM/TIC</span> are verified and found correct and in order.
+                <span class="printRelDocsCap"><span class="printPronounPossCap">Her</span> Release order, LPC from <span class="printPronounPoss">her</span> previous school - <span class="printAppPrevExp">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span></span> and other related papers along with Joining report placed by the <span class="printHoiDesignation">HM/TIC</span> are verified and found correct and in order.
             </p>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.5; margin-bottom: 30px;">
@@ -1307,11 +1340,11 @@
             </div>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 12px; font-size: 0.95rem;">
-                <strong>প্রস্তাব:</strong> বিদ্যালয়ের <span class="printHoiDesignation">ভারপ্রাপ্ত প্রধান শিক্ষক</span> মহাশয়ের রিপোর্ট এবং দাখিলকৃত যোগদানপত্র (Joining Report), ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC) পরীক্ষা ও পর্যবেক্ষণপূর্বক সর্বসম্মতিক্রমে প্রস্তাব গৃহীত হইল যে—
+                <strong>প্রস্তাব:</strong> বিদ্যালয়ের <span class="printHoiDesignation">ভারপ্রাপ্ত প্রধান শিক্ষক</span> মহাশয়ের রিপোর্ট এবং দাখিলকৃত যোগদানপত্র (Joining Report), <span class="printDocsBn">ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)</span> পরীক্ষা ও পর্যবেক্ষণপূর্বক সর্বসম্মতিক্রমে প্রস্তাব গৃহীত হইল যে—
             </p>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 12px; font-size: 0.95rem;">
-                <span class="printReferenceClauseBn">পশ্চিমবঙ্গ মধ্যশিক্ষা পর্ষদের নিয়োগপত্র স্মারক নং <strong class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</strong></span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</strong> অনুযায়ী <strong class="printAppName">Swapna Mahanti</strong>; পিতা/স্বামী: <span class="printAppFather">Ramkrishna Mahanti</span>, গ্রাম: <span class="printAppVill">SRIPALLY BANKURA</span>, পো: <span class="printAppPO">KENDUADIHI</span>, থানা: <span class="printAppPS">BANKURA</span>, জেলা: <span class="printAppDist">BANKURA</span>, পিন: <span class="printAppPIN">722102</span>-কে এই বিদ্যালয়ে <strong class="printDesignation">Assistant Teacher</strong> পদে [বিষয়: <strong class="printSubjectName">Physics</strong>, বিভাগ: <span class="printAcademicGroup">Language Group</span>, স্তর: <span class="printAcademicSection">Upper Primary Level</span>, মাধ্যম: <span class="printMediumLang">Bengali Medium</span>] স্থায়ী শূন্যপদে <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar</span> হিসাবে আজ <strong class="printAppDoj">24-02-2021</strong> তারিখ পূর্বাহ্ন / অপরাহ্ন <strong class="printJoiningTime">11:00 A.M.</strong> ঘটিকায় যোগদানপত্র গ্রহণ ও অনুমোদন করা হইল।
+                <span class="printReferenceClauseBn">পশ্চিমবঙ্গ মধ্যশিক্ষা পর্ষদের নিয়োগপত্র স্মারক নং <strong class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</strong></span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</strong> অনুযায়ী <strong class="printAppName">Swapna Mahanti</strong>; পিতা/স্বামী: <span class="printAppFather">Ramkrishna Mahanti</span>, গ্রাম: <span class="printAppVill">SRIPALLY BANKURA</span>, পো: <span class="printAppPO">KENDUADIHI</span>, থানা: <span class="printAppPS">BANKURA</span>, জেলা: <span class="printAppDist">BANKURA</span>, পিন: <span class="printAppPIN">722102</span>-কে এই বিদ্যালয়ে <strong class="printDesignation">Assistant Teacher</strong> পদে [বিষয়: <strong class="printSubjectName">Physics</strong>, বিভাগ: <span class="printAcademicGroup">Language Group</span>, স্তর: <span class="printAcademicSection">Upper Primary Level</span>, মাধ্যম: <span class="printMediumLang">Bengali Medium</span>] <span class="printPostNatureBn">স্থায়ী</span> শূন্যপদে <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar</span> হিসাবে আজ <strong class="printAppDoj">24-02-2021</strong> তারিখ পূর্বাহ্ন / অপরাহ্ন <strong class="printJoiningTime">11:00 A.M.</strong> ঘটিকায় যোগদানপত্র গ্রহণ ও অনুমোদন করা হইল।
             </p>
 
             <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 30px; font-size: 0.95rem;">
@@ -1388,6 +1421,23 @@
         "Self declaration/Certificate issued by competent authority regarding continuous service"
     ];
 
+    const specialEdEnclosures = [
+        "Forwarding Letter of HOI (Memo No. & Date: {hoiForwardingMemo})",
+        "Approval format duly filled up & signed (in Duplicate)",
+        "Recommendation Letter of WBCSSC (attested copy)",
+        "Appointment Letter of WBBSE (attested copy)",
+        "Joining Report of the teacher",
+        "M.C. Resolution / Order of Administrator accepting the joining",
+        "Attested copies of identity, date of birth, educational & professional qualification documents",
+        "RCI Registration Certificate",
+        "Caste / PH Certificate (if applicable)",
+        "Release Order / Acceptance of Resignation from previous employment (if applicable)",
+        "Police Verification Roll (PVR)",
+        "Medical Certificate of Fitness",
+        "No Litigation Certificate",
+        "Vacancy statement with supporting documents"
+    ];
+
     let currentEnclosureList = [];
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1408,7 +1458,7 @@
 
     function loadEnclosurePreset() {
         const mode = document.getElementById('enclPresetSelect').value;
-        let sourceArr = (mode === 'supreme_court') ? scRejoiningEnclosures : standardEnclosures;
+        let sourceArr = mode === 'supreme_court' ? scRejoiningEnclosures : mode === 'special_ed' ? specialEdEnclosures : standardEnclosures;
         currentEnclosureList = [];
 
         sourceArr.forEach((text) => {
@@ -1451,7 +1501,9 @@
     }
 
     function handleAppTypeChange() {
-        const isFresh = document.getElementById('appType').value === 'fresh';
+        const type = document.getElementById('appType').value;
+        const isFresh = type === 'fresh';
+        document.getElementById('specialEdSection').style.display = type === 'special_ed' ? 'block' : 'none';
         const prevExpInput = document.getElementById('prevExp');
         if (isFresh) {
             prevExpInput.disabled = true;
@@ -1460,7 +1512,7 @@
         } else {
             prevExpInput.disabled = false;
             prevExpInput.placeholder = "Enter previous school name, period & total service";
-            document.getElementById('optionDateGroup').style.display = 'flex';
+            document.getElementById('optionDateGroup').style.display = type === 'special_ed' ? 'none' : 'flex';
         }
         autoFetchBasic();
     }
@@ -1612,7 +1664,7 @@
     function calculateAgeOnDoj() {
         const dobVal = document.getElementById('dob').value;
         const dojVal = document.getElementById('doj').value;
-        if (!dobVal || !dojVal) return;
+        if (!dobVal || !dojVal) { document.getElementById('ageOnDoj').value = ''; return; }
         const dob = new Date(dobVal);
         const doj = new Date(dojVal);
         if (isNaN(dob) || isNaN(doj) || doj < dob) return;
@@ -1667,13 +1719,17 @@
         let currentLevel = gpToLevelMap[gp] || 1;
         const dor = getDOR();
 
-        if (!doj || isNaN(initialBasic) || !dor) return;
+        if (isNaN(doj) || isNaN(initialBasic) || !dor) {
+            calculatedRows = [];
+            document.getElementById('payTableBody').innerHTML = '<tr><td colspan="6">Enter Date of Joining to generate the pay timeline.</td></tr>';
+            return;
+        }
 
         const enable10Y = document.getElementById('enable10Y').checked;
         const enable18Y = document.getElementById('enable18Y').checked;
         const enable20Y = document.getElementById('enable20Y').checked;
 
-        let startDate = (appType === 'fresh') ? new Date(doj) : new Date(document.getElementById('optionDate').value);
+        let startDate = (appType !== 'existing') ? new Date(doj) : new Date(document.getElementById('optionDate').value);
 
         // Exact CAS Completion Years
         let cas10Year = doj.getFullYear() + 10;
@@ -1706,7 +1762,7 @@
         calculatedRows.push({
             date: new Date(startDate),
             dot: null,
-            label: (appType === 'fresh') ? "Joining Entry Pay" : "ROPA-19 Fixation",
+            label: (appType !== 'existing') ? "Joining Entry Pay" : "ROPA-19 Fixation",
             level: currentLevel,
             basic: currentBasic,
             cell: findCell(currentLevel, currentBasic).cell
@@ -1873,9 +1929,10 @@
 
         const gender = document.getElementById('employeeGender').value;
         const isFresh = document.getElementById('appType').value === 'fresh';
+        const isSpecial = document.getElementById('appType').value === 'special_ed';
         const gp = document.getElementById('gradePay').value;
         const level = gpToLevelMap[gp];
-        const payLevelStr = `LEVEL-${level}-PB-4-9000-40500-GP-RS-${gp}`;
+        const payLevelStr = isSpecial ? `PAY MATRIX LEVEL-${level} (ROPA-2019)` : `LEVEL-${level}-PB-4-9000-40500-GP-RS-${gp}`;
 
         // Gender Pronouns Logic
         const isFemale = (gender === 'female');
@@ -1888,7 +1945,7 @@
         const pronounObj = isFemale ? 'her' : 'him';
 
         const setTxt = (cls, val) => {
-            document.querySelectorAll('.' + cls).forEach(el => el.innerText = val);
+            document.querySelectorAll('.' + cls).forEach(el => el.innerText = String(val).trim() ? val : '__________');
         };
 
         // Pronoun Updates
@@ -1971,13 +2028,29 @@
         setTxt('printMediumLang', effectiveMediumLang);
         setTxt('printSubjectName', document.getElementById('subjectName').value);
 
-        setTxt('printSscMemo', document.getElementById('sscMemo').value);
+        const v = id => document.getElementById(id).value.trim();
+        const sscText = v('sscMemo') + (isSpecial && v('courtOrderRef') ? ` (as per ${v('courtOrderRef')})` : '');
+        setTxt('printSscMemo', sscText);
+        setTxt('printPostNature', v('postNature'));
+        document.querySelectorAll('.printPostNatureBn').forEach(e => e.innerText = isSpecial ? 'অনুমোদিত' : 'স্থায়ী');
+        setTxt('printCondition', isSpecial ? `Provisional and transferable; confirmation to be issued under ${v('confirmRule') || '__________'}. No travelling or joining allowance is admissible.` : 'N.A.');
+        const relDocs = 'Release Order / Acceptance of Resignation from previous employment (if applicable), Police Verification Roll and Medical Certificate of Fitness';
+        const prevSchool = `Release Order, LPC from ${pronounPoss} previous school ${isFresh ? 'N.A.' : v('prevExp')}`;
+        setTxt('printRelDocs', isSpecial ? relDocs : prevSchool);
+        setTxt('printRelDocsCap', isSpecial ? relDocs : `${pronounPossCap} Release order, LPC from ${pronounPoss} previous school - ${isFresh ? 'N.A.' : v('prevExp')}`);
+        setTxt('printTransferClause', isSpecial ? `in respect of ${pronounPoss} new appointment.` : `which has been duly transferred from ${pronounPoss} earlier school .`);
+        document.querySelectorAll('.printDocsBn').forEach(e => e.innerText = isSpecial ? 'পুলিশ ভেরিফিকেশন রোল (PVR) ও মেডিকেল ফিটনেস সার্টিফিকেট' : 'ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)');
+        updateDeadline();
 
         // Vacancy Formatted Text
         const vacancyFormatted = getVacancyTextFormatted();
         setTxt('printVacancyFormattedClause', vacancyFormatted);
 
-        if (isFresh) {
+        if (isSpecial) {
+            setTxt('printAppPrevExp', v('prevExp'));
+            document.querySelectorAll('.printExpNotice').forEach(e => e.style.display = 'inline');
+            setTxt('printAppPoint8', 'N.A.');
+        } else if (isFresh) {
             setTxt('printAppPrevExp', 'N.A. (Fresh Appointee / Direct Entry)');
             document.querySelectorAll('.printExpNotice').forEach(e => e.style.display = 'none');
             setTxt('printAppPoint8', 'N.A. (Fresh Appointee / Direct Entry)');
@@ -2042,6 +2115,7 @@
         const staff = document.getElementById('staffName').value;
         const dojStr = formatDate(new Date(document.getElementById('doj').value));
         const sub = document.getElementById('subjectName').value;
+        const special = isSpecial;
         const time = document.getElementById('joiningTime').value;
 
         const recogDetailsFormatted = document.getElementById('schoolRecognitionDetails').value.replace(/\n/g, '<br>');
@@ -2064,11 +2138,11 @@
                             [ROPA-19 Pay Scale in terms of G.O.No.437-SE(P&B)/SL/5S-408/19 dt.13.12.19 ]<hr style="border:none; border-top:1px dashed #000; margin:5px 0;">
                             In reference with the Order of West Bengal Board of Secondary Education vide Memo No <strong>${wbbse}</strong> against Recommendation of WBCSSC vide Memo No. <strong>${ssc}</strong> 
                             <strong>${staff}</strong> has joined in this school to the post of <strong>${desig} [Subject- ${sub} ; Group- ${effectiveAcademicGroup} , Academic Level- ${effectiveAcademicSection} in ${effectiveMediumLang}]</strong> on 
-                            <strong>${dojStr}</strong> at ${time} against a permanent post in place of <strong>${vacancyFormatted}</strong>.<br><br>
-                            ${pronounPossCap} appointment has been duly approved w.e.f. <strong>${dojStr}</strong> by the D.I./S(S.E.),${document.getElementById('diDistrict').value}; vide Memo No. <strong>${di}</strong>.
+                            <strong>${dojStr}</strong> at ${time} against a ${document.getElementById('postNature').value} post in place of <strong>${vacancyFormatted}</strong>.<br><br>
+                            ${pronounPossCap} appointment ${special ? 'is submitted for approval' : 'has been duly approved'} w.e.f. <strong>${dojStr}</strong> by the D.I./S(S.E.),${document.getElementById('diDistrict').value}; vide Memo No. <strong>${di}</strong>.
                         </td>
-                        <td rowspan="${calculatedRows.length}" class="text-center" style="vertical-align: top;">Permanent</td>
-                        <td rowspan="${calculatedRows.length}" class="text-center" style="vertical-align: top;">Permanent</td>
+                        <td rowspan="${calculatedRows.length}" class="text-center" style="vertical-align: top;">${document.getElementById('postNature').value}</td>
+                        <td rowspan="${calculatedRows.length}" class="text-center" style="vertical-align: top;">${special ? 'Provisional' : 'Permanent'}</td>
                         <td class="text-center" style="vertical-align: middle;"><strong>${formatDate(r.date)}</strong></td>
                         <td class="text-center" style="vertical-align: middle;"><strong>${r.basic}</strong></td>
                         <td class="text-center" style="vertical-align: middle;">${formatDate(r.dot)}</td>
@@ -2090,6 +2164,74 @@
                 sbTbody.appendChild(tr);
             });
         }
+    }
+
+    function updateDeadline() {
+        const note = document.getElementById('joinDeadlineNote');
+        const start = document.getElementById('apptIssueDate').value;
+        let days = parseInt(document.getElementById('joinDays').value);
+        if (!start || !(days > 0) || days > 365) { note.textContent = ''; return; }
+        const skip = document.getElementById('holidayList').value.split(',').map(s => s.trim());
+        const d = new Date(start + 'T00:00:00Z');
+        while (days > 0) {
+            d.setUTCDate(d.getUTCDate() + 1);
+            if (d.getUTCDay() !== 0 && !skip.includes(d.toISOString().slice(0, 10))) days--;
+        }
+        const last = d.toISOString().slice(0, 10);
+        const doj = document.getElementById('doj').value;
+        const show = s => s.split('-').reverse().join('-');
+        note.textContent = `Last date to join: ${show(last)} (Sundays and listed holidays skipped; check the school holiday list).` + (doj && doj > last ? ' WARNING: the date of joining is after this date.' : '');
+    }
+
+    function formFields() {
+        return [...document.querySelectorAll('.container.no-print input[id], .container.no-print select[id], .container.no-print textarea[id]')]
+            .filter(e => e.type !== 'file' && !e.id.startsWith('encl_'));
+    }
+
+    function exportJson() {
+        const fields = {};
+        formFields().forEach(e => fields[e.id] = e.type === 'checkbox' ? e.checked : e.value);
+        const blob = new Blob([JSON.stringify({ version: 1, fields, enclosures: currentEnclosureList }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (fields.staffName || 'appointment').trim().replace(/\s+/g, '_') + '.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function applyData(data) {
+        if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
+        const f = data.fields;
+        // Clear the previous person's details so two records never mix
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
+        const set = () => formFields().forEach(e => {
+            if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
+            else if (personal.includes(e.id)) e.value = '';
+        });
+        set();
+        [handleAppTypeChange, handleVacancyTypeChange, handleDesignationChange, handleAcademicGroupChange, handleAcademicSectionChange, handleMediumLangChange, handleOrderAuthorityChange, handleWbbseCaseToggle].forEach(fn => fn());
+        set(); // restore pay figures overwritten by the handlers
+        calculateDOR();
+        if (!f.ageOnDoj) calculateAgeOnDoj();
+        if (!document.getElementById('dob').value) document.getElementById('dorOutput').textContent = '';
+        if (Array.isArray(data.enclosures)) {
+            currentEnclosureList = data.enclosures.map(x => ({ enabled: x.enabled !== false, text: String(x.text || '') }));
+            renderEnclosureBuilderTable();
+        } else loadEnclosurePreset();
+        updateAllForms();
+    }
+
+    function importJson(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try { applyData(JSON.parse(reader.result)); alert('Data imported.'); }
+            catch (err) { alert('Import failed: ' + err.message); }
+            input.value = '';
+        };
+        reader.readAsText(file);
     }
 
     function setPrintVisibility(targetId) {
