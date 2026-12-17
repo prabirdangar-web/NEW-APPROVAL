@@ -378,6 +378,27 @@
     </div>
 
     <!-- SECTION 2: EMPLOYEE, SCHOOL & FILE COVER CONTACT PARTICULARS -->
+    <h3>School Letterhead (fetched from Firebase by DISE / UDISE Code)</h3>
+    <div class="grid-inputs">
+        <div class="form-group"><label for="padUdise">DISE / UDISE Code</label><input type="text" id="padUdise" value="19132104401" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padNameBn">School Name (Bengali)</label><input type="text" id="padNameBn" value="তালডাংরা ফুলমতি উচ্চ বিদ্যালয় (উ.মা.)" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padEstd">Estd.</label><input type="text" id="padEstd" value="1956" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padIndexNo">Index No.</label><input type="text" id="padIndexNo" value="" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padHsCode">H.S. Code</label><input type="text" id="padHsCode" value="114071" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padVtcCode">VTC Code</label><input type="text" id="padVtcCode" value="5006" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="padLandline">Landline</label><input type="text" id="padLandline" value="03243-265114" oninput="updateAllForms()"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;">
+        <button type="button" onclick="padlhFetch(true)">&#8635; Fetch from Firebase</button>
+        <label><input type="checkbox" id="padOn" checked onchange="updateAllForms()"> Print letterhead</label>
+        <span>on:</span>
+        <label><input type="checkbox" id="padDocDi" checked onchange="updateAllForms()"> DI Letter</label>
+        <label><input type="checkbox" id="padDocNonLit" checked onchange="updateAllForms()"> Non-Litigation Certificate</label>
+        <label><input type="checkbox" id="padDocIosms" checked onchange="updateAllForms()"> IOSMS Letter</label>
+        <label><input type="checkbox" id="padDocHoi" checked onchange="updateAllForms()"> HOI Report</label>
+    </div>
+    <div id="padStatus" style="font-weight:700;font-size:.85rem;"></div>
+
     <h3>2. School, Teacher & File Cover Particulars</h3>
     <div class="grid-inputs">
         <div class="form-group">
@@ -2602,6 +2623,271 @@ function newApptRecord(){
 @media print{#wdBar,.wd-ctl{display:none!important}}
 </style>
 <script>
+window.PADLH_CFG = {
+  nameId:'schoolName', addrId:'schoolAddress', emailId:'schoolEmail', mobileId:'hoiMobile', widthMm:170,
+  label:function(){ var e=document.getElementById('hoiStatus'); return /teacher/i.test(e?e.value:'') ? 'T.I.C.' : 'H.M.'; },
+  fromFields:function(f){ return {udise:f.padUdise, nameEn:f.schoolName, nameBn:f.padNameBn, estd:f.padEstd, indexNo:f.padIndexNo, hs:f.padHsCode, vtc:f.padVtcCode,
+      landline:f.padLandline, mobile:f.hoiMobile, email:f.schoolEmail, addr:f.schoolAddress}; }
+};
+/* put the letterhead at the top of a school letter (printed page or its edit copy) */
+window.padApply = function(root, id){
+  var box = {printDiLetterArea:'padDocDi', printNonLitCertArea:'padDocNonLit', printIosmsLetterArea:'padDocIosms', printHoiReportArea:'padDocHoi'}[id];
+  if (!box || !root || !window.padlhHtml) return;
+  [].forEach.call(root.querySelectorAll('[data-padlh]'), function(n){ n.remove(); });
+  var page = root.querySelector('.doc-container'); if (!page) return;
+  if (page.dataset.padTop === undefined) page.dataset.padTop = page.style.paddingTop;
+  var html = document.getElementById(box).checked ? window.padlhHtml() : '';
+  page.style.paddingTop = html ? '10px' : page.dataset.padTop;
+  if (html) page.insertAdjacentHTML('afterbegin', html);
+};
+</script>
+<script>
+/* =========================================================================
+   SCHOOL LETTERHEAD PAD  -  same layout / style as the Pension portal.
+   Enter the UDISE code -> school details are fetched and the letterhead is
+   printed on the school letters / certificates (replaces the blank pad space).
+   ========================================================================= */
+(function(){
+  'use strict';
+  var CFG = window.PADLH_CFG || {};
+  var CSS = ".pad-head{ font-family:'Noto Sans Bengali','Nirmala UI','Segoe UI',Arial,sans-serif; color:#000; margin:0 0 4mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }\n.pad-head .ph-info{ display:flex; justify-content:center; flex-wrap:wrap; gap:1mm 6mm; background:#f0f0f0; border:1px solid #000; border-radius:6px; padding:1mm 3mm; font-size:8.5pt; font-weight:700; margin-bottom:1.5mm; }\n.pad-head .ph-info .sep{ color:#888; font-weight:400; }\n.pad-head .ph-box{ border-top:3px solid #000; border-bottom:2.5px solid #000; text-align:center; }\n.pad-head .ph-title{ padding:2mm 2mm 1.5mm; }\n.pad-head .ph-en{ font-size:19pt; font-weight:800; color:#0a4f8f; text-transform:uppercase; letter-spacing:.3px; line-height:1.15; }\n.pad-head .ph-bn{ font-size:16pt; font-weight:800; line-height:1.25; background:linear-gradient(180deg,#FF9933 0%,#FF9933 32%,#1a1a1a 32%,#1a1a1a 68%,#128807 68%,#128807 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; -webkit-text-stroke:.4px rgba(0,0,0,.35); }\n.pad-head .ph-estd{ display:inline-block; margin-top:1.5mm; font-size:10pt; font-weight:700; border:1.5px solid #000; border-radius:999px; padding:.6mm 5mm; background:#f7f7f7; }\n.pad-head .ph-contact{ background:#f7f7f7; border-top:1.5px solid #000; padding:1mm 3mm; }\n.pad-head .ph-addr{ font-weight:700; font-size:10.5pt; line-height:1.25; }\n.pad-head .ph-memo{ display:flex; justify-content:space-between; align-items:center; margin-top:1.5mm; padding:1.2mm 3mm; font-size:10.5pt; font-weight:600; background:#f8fafc; border:1px solid #dde3ea; border-radius:5px; }\n.pad-head .ph-memo .mb{ display:inline-block; min-width:28mm; height:5.5mm; vertical-align:middle; margin-left:2mm; background:#fff; border:1px solid #d7dce2; border-radius:3px; }\n.pad-head .ph-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5mm 4mm; font-size:8.5pt; margin-top:.5mm; }\n.pad-head .ph-row .sep{ width:1px; height:3mm; background:rgba(0,0,0,.4); align-self:center; }\n.padlh-wrap{margin:0 0 4mm;}\n.padlh-wrap .pad-head{margin:0 0 3mm;}\n.cas-letterhead-space.padlh-wrap{height:auto!important;border:0!important;background:none!important;position:static!important;user-select:text!important;-webkit-user-select:text!important;}\n.cas-letterhead-space.padlh-wrap::after{display:none!important;}\nbody.nolh .padlh-wrap{display:none;}\n.padlh-box{background:#ecfeff;border:1px dashed #0891b2;border-radius:8px;padding:8px 10px;margin:8px 0;}\n.padlh-box .padlh-st{font-size:12px;margin-left:8px;color:#0f766e;}\n.padlh-box .padlh-st.warn{color:#b45309;}\n@media print{.padlh-box{display:none!important;}}";
+  var st = document.createElement('style'); st.id = 'padlhCss'; st.textContent = CSS; document.head.appendChild(st);
+  window.PADLH_CSS = CSS;
+
+  var DEFAULTS = [{
+    nameEn:"Taldangra Fulmati High School (H.S.)", nameBn:"\u09a4\u09be\u09b2\u09a1\u09be\u0982\u09b0\u09be \u09ab\u09c1\u09b2\u09ae\u09a4\u09bf \u0989\u099a\u09cd\u099a \u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09b2\u09af\u09bc (\u0989.\u09ae\u09be.)", estd:"1956", indexNo:"U1-083",
+    udise:"19132104401", hsCode:"114071", vtcCode:"5006", landline:"03243-265114", email:"highschooltaldangrafulmati@gmail.com"
+  },{
+    nameEn:"Mission Girls' High School [H.S.]", nameBn:"", estd:"", indexNo:"J1-190",
+    udise:"19132302104", hsCode:"114019", vtcCode:"", landline:"03242-253862", mobile:"9932370329", email:"mghschool01@gmail.com",
+    addr:"P.O. BANKURA, Sub-Div \u2013 BANKURA, Dist \u2013 BANKURA, West Bengal"
+  }];
+  var LS = 'tfhs_pad_schools';
+  var lastKey = '';
+  var prevUdise = '';   // UDISE the current letterhead fields belong to
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var e = id && $(id); return e && e.value != null ? String(e.value).trim() : ''; }
+  function dig(s){ return String(s == null ? '' : s).replace(/\D/g, ''); }
+  function isNA(v){ var u = String(v == null ? '' : v).trim().toUpperCase(); return !u || u === 'NA' || u === 'N/A' || u === 'NONE' || u === 'NULL' || u === '@GMAIL.COM'; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function norm(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9\u0980-\u09FF]/g, ''); }
+  function status(msg, warn){ var s = $('padStatus'); if (!s) return; s.textContent = msg || ''; s.className = 'padlh-st' + (warn ? ' warn' : ''); }
+
+  /* ---- current values taken from the form ---- */
+  function current(){
+    return {
+      udise: val('padUdise'), nameBn: val('padNameBn'), estd: val('padEstd'), indexNo: val('padIndexNo'),
+      hs: val('padHsCode'), vtc: val('padVtcCode'), landline: val('padLandline'),
+      nameEn: val(CFG.nameId), addr: val(CFG.addrId), email: val(CFG.emailId),
+      mobile: CFG.getMobile ? CFG.getMobile() : val(CFG.mobileId)
+    };
+  }
+
+  /* ---- auto-fit: shrink each line so long names / addresses / contacts stay inside the letterhead width ---- */
+  var _cv, MM = 96 / 25.4;
+  function tw(txt, weight, pt, ls){
+    try{ _cv = _cv || document.createElement('canvas'); var c = _cv.getContext('2d');
+      c.font = weight + ' ' + (pt * 96 / 72) + 'px "Noto Sans Bengali","Nirmala UI","Segoe UI",Arial,sans-serif';
+      return c.measureText(String(txt)).width + (ls || 0) * String(txt).length; }catch(e){ return String(txt).length * pt * 0.6; }
+  }
+  function fitPt(txts, weight, base, min, availMm, fixedMm, ls){
+    var avail = availMm * MM * 0.96 - (fixedMm || 0) * MM, tot = 0;
+    [].concat(txts).forEach(function(t){ tot += tw(t, weight, base, ls); });
+    if (!tot || tot <= avail || avail <= 0) return base;
+    return Math.max(min, Math.floor(base * avail / tot * 10) / 10);
+  }
+
+  /* ---- shared school list in Firebase (tfhs/schoolLetterheads) - same list is used by pension, sb and arrear ---- */
+  var SH_DOC = 'schoolLetterheads', shSig = '';
+  function shReady(){ return typeof db !== 'undefined' && typeof auth !== 'undefined' && auth && auth.currentUser; }
+  function sharedGet(k){
+    if (!shReady()) return Promise.resolve([]);
+    return db.collection('tfhs').doc(SH_DOC).get().then(function(snap){
+      var sc = (snap.exists && snap.data().schools) || {}, x = sc[k];
+      return x ? [['the shared school list (Firebase)', x]] : [];
+    });
+  }
+  function sharedSave(d, k){
+    if (!shReady() || k.length < 11 || !d.nameEn) return;
+    var o = {}; Object.keys(d).forEach(function(i){ if (d[i] != null && String(d[i]).trim() !== '') o[i] = String(d[i]).trim(); });
+    o.udise = k;
+    var sig = JSON.stringify(o); if (sig === shSig) return; shSig = sig;
+    var up = { schools: {}, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }; up.schools[k] = o;
+    db.collection('tfhs').doc(SH_DOC).set(up, { merge: true }).catch(function(e){ shSig = ''; try{ console.warn('School list not saved to Firebase:', e.message); }catch(x){} });
+  }
+
+  /* ---- remember details by UDISE (browser storage) so next time they are fetched ---- */
+  function lsGet(){ try{ return JSON.parse(localStorage.getItem(LS) || '{}') || {}; }catch(e){ return {}; } }
+  function remember(){
+    var d = current(), k = dig(d.udise);
+    if (k.length < 5 || !d.nameEn) return;
+    var all = lsGet(); all[k] = d;
+    try{ localStorage.setItem(LS, JSON.stringify(all)); }catch(e){}
+    sharedSave(d, k);
+  }
+
+  /* ---- lookup ---- */
+  function fromDb(x){
+    return { udise:x.udise, nameEn:x.nameEn, nameBn:x.nameBn, estd:x.estd, indexNo:x.indexNo, hs:x.hsCode, vtc:x.vtcCode,
+             landline:x.landlineEn || x.landlineBn || x.landline, mobile:x.mobileEn || x.mobileBn || x.mobile,
+             email:x.email, addr:x.addrEn || x.addrBn || x.addr };
+  }
+  function lookupLocal(k){
+    var hits = [], c = lsGet()[k];
+    if (c) hits.push(['saved school details', c]);
+    try{
+      var sv = JSON.parse(localStorage.getItem('school_database') || 'null');
+      if (Array.isArray(sv)) sv.forEach(function(x){ if (dig(x.udise) === k) hits.push(['school database', fromDb(x)]); });
+    }catch(e){}
+    if (CFG.records){
+      try{ CFG.records().forEach(function(f){ if (f && dig(f.padUdise) === k) hits.push(['a saved record', CFG.fromFields(f)]); }); }catch(e){}
+    }
+    DEFAULTS.forEach(function(x){ if (dig(x.udise) === k) hits.push(['built-in school list', fromDb(x)]); });
+    return hits;
+  }
+  function merge(hits){
+    var out = {}, keys = ['nameEn','nameBn','estd','indexNo','hs','vtc','landline','mobile','email','addr'];
+    keys.forEach(function(key){
+      for (var i = 0; i < hits.length; i++){ var v = hits[i][1][key]; if (!isNA(v)){ out[key] = String(v).trim(); break; } }
+    });
+    return out;
+  }
+
+  var MAP = [
+    ['padNameBn','nameBn','Bengali name'], ['padEstd','estd','Estd.'], ['padIndexNo','indexNo','Index No.'],
+    ['padHsCode','hs','H.S. code'], ['padVtcCode','vtc','VTC code'], ['padLandline','landline','Landline'],
+    ['__name','nameEn','School name'], ['__addr','addr','School address'], ['__email','email','School e-mail'], ['__mobile','mobile','Mobile']
+  ];
+  function elFor(id){
+    if (id === '__name') return $(CFG.nameId);
+    if (id === '__addr') return $(CFG.addrId);
+    if (id === '__email') return $(CFG.emailId);
+    if (id === '__mobile') return $(CFG.mobileId);
+    return $(id);
+  }
+  function curOf(id, key){
+    if (key === 'mobile' && CFG.getMobile) return CFG.getMobile();
+    var e = elFor(id); return e ? String(e.value || '').trim() : '';
+  }
+  function setVal(e, v){
+    e.value = v;
+    try{ e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); }catch(x){}
+  }
+  function apply(found, srcName){
+    var k = dig(val('padUdise')), changed = !!prevUdise && prevUdise !== k;
+    var blanks = [], diffs = [], clears = [], missing = [];
+    MAP.forEach(function(m, idx){
+      var e = elFor(m[0]); if (!e) return;
+      var padOnly = idx < 6;
+      var nv = found[m[1]], cv = curOf(m[0], m[1]);
+      if (isNA(nv)){
+        if (padOnly && changed && cv) clears.push(m);          // another school: do not keep the old school's value on the letterhead
+        else if (!padOnly && changed && cv) missing.push(m[2]);
+        return;
+      }
+      if (!cv) blanks.push(m);
+      else if (m[1] === 'mobile' ? dig(cv) !== dig(nv) : norm(cv) !== norm(nv)){
+        if (padOnly && changed) blanks.push(m);                // UDISE changed -> take the new school's value
+        else diffs.push(m);
+      }
+    });
+    var over = false;
+    if (diffs.length){
+      over = confirm('The saved details for this UDISE code differ from what is in the form for:\n\n\u2022 ' +
+        diffs.map(function(m){ return m[2]; }).join('\n\u2022 ') + '\n\nOverwrite these with the saved school details?\n(OK = overwrite, Cancel = keep what you typed)');
+    }
+    var use = blanks.concat(over ? diffs : []);
+    use.forEach(function(m){
+      var e = elFor(m[0]); var v = found[m[1]];
+      if (m[1] === 'mobile' && CFG.mobileValue) v = CFG.mobileValue(v);
+      setVal(e, v);
+    });
+    clears.forEach(function(m){ setVal(elFor(m[0]), ''); });
+    var n = use.length + clears.length;
+    var msg = n ? 'Letterhead details fetched from ' + srcName + ' (' + n + ' field' + (n > 1 ? 's' : '') + ').' : 'Details already match the saved school.';
+    if (missing.length) msg += ' Please check ' + missing.join(', ') + ' (not in the saved record).';
+    status(msg, missing.length > 0);
+    prevUdise = k;
+    remember();
+  }
+  function finish(hits){ apply(merge(hits), hits[0][0]); }
+
+  window.padlhFetch = function(manual){
+    var k = dig(val('padUdise'));
+    if (k.length < 5){ if (manual) status('Enter the UDISE code first.', true); return; }
+    status('Searching Firebase\u2026');
+    var local = function(){
+      var h = lookupLocal(k);
+      if (h.length) finish(h);
+      else status('UDISE ' + k + ' was not found in Firebase' + (shReady() ? '' : ' (log in first)') + '. Fill the school details once; they are saved for next time.', true);
+    };
+    Promise.resolve().then(function(){ return sharedGet(k); })
+      .then(function(h){ return (h && h.length) ? h : (CFG.remote ? CFG.remote(k) : []); })
+      .then(function(h){ if (h && h.length) finish(h); else local(); })
+      .catch(local);
+  };
+  window.padlhWeb = function(){
+    var k = dig(val('padUdise'));
+    try{ if (navigator.clipboard && k) navigator.clipboard.writeText(k); }catch(e){}
+    window.open('https://kys.udiseplus.gov.in/', '_blank', 'noopener');
+    status('UDISE+ opened' + (k ? ' \u2014 code ' + k + ' copied; paste it in "Search by UDISE Code", then copy the name / address here.' : '.'));
+  };
+
+  /* ---- letterhead HTML (identical structure to Pension padHeadHtml) ---- */
+  window.padlhOn = function(){ var c = $('padOn'); return !c || c.checked; };
+  window.padlhHtml = function(){
+    if (!window.padlhOn()) return '';
+    var d = current();
+    if (isNA(d.nameEn) && isNA(d.nameBn)) return '';
+    var label = CFG.label ? CFG.label() : 'H.M.';
+    var A = function(v){ return isNA(v) ? '' : String(v).trim(); };
+    var W = CFG.widthMm || 176;
+    var info = [['INDEX NO', A(d.indexNo)], ['UDISE', A(d.udise)], ['H.S. CODE', A(d.hs)], ['VTC CODE', A(d.vtc)]].filter(function(x){ return x[1]; });
+    var infoPt = info.length ? fitPt(info.map(function(x){ return x[0] + ' : ' + x[1]; }), 700, 8.5, 6, W, (info.length * 2 - 2) * 6 + (info.length - 1) + 6.5) : 8.5;
+    var infoHtml = info.length ? '<div class="ph-info" style="font-size:' + infoPt + 'pt">' + info.map(function(x, i){ return (i ? '<span class="sep">|</span>' : '') + '<span>' + x[0] + ' : ' + esc(x[1]) + '</span>'; }).join('') + '</div>' : '';
+    var rowT = [], row = [];
+    if (A(d.landline)){ rowT.push('\u260e Landline : ' + A(d.landline)); row.push('<span>\u260e Landline : <b>' + esc(A(d.landline)) + '</b></span>'); }
+    if (A(d.mobile)){ rowT.push('\ud83d\udcde ' + A(d.mobile) + ' (' + label + ')'); row.push('<span>\ud83d\udcde <b>' + esc(A(d.mobile)) + '</b> (' + esc(label) + ')</span>'); }
+    if (A(d.email)){ rowT.push('\ud83d\udce7 ' + A(d.email)); row.push('<span>\ud83d\udce7 ' + esc(A(d.email)) + '</span>'); }
+    var rowPt = rowT.length ? fitPt(rowT, 600, 8.5, 6, W - 6, (rowT.length * 2 - 2) * 4 + 1) : 8.5;
+    var rowHtml = row.length ? '<div class="ph-row" style="font-size:' + rowPt + 'pt">' + row.join('<span class="sep"></span>') + '</div>' : '';
+    var addr = A(d.addr).replace(/\s*;\s*/g, ', ');
+    var addrPt = addr ? fitPt(addr, 700, 10.5, 8, W - 6) : 10.5;
+    var addrHtml = addr ? '<div class="ph-addr" style="font-size:' + addrPt + 'pt">' + esc(addr) + '</div>' : '';
+    var contact = (addrHtml || rowHtml) ? '<div class="ph-contact">' + addrHtml + rowHtml + '</div>' : '';
+    var enPt = A(d.nameEn) ? fitPt(A(d.nameEn).toUpperCase(), 800, 19, 11, W - 4, 0, 0.3) : 19;
+    var bnPt = A(d.nameBn) ? fitPt(A(d.nameBn), 800, 16, 9.5, W - 4) : 16;
+    var head = '<div class="pad-head">' + infoHtml + '<div class="ph-box"><div class="ph-title">' +
+      (A(d.nameEn) ? '<div class="ph-en" style="font-size:' + enPt + 'pt">' + esc(A(d.nameEn)) + '</div>' : '') +
+      (A(d.nameBn) ? '<div class="ph-bn" style="font-size:' + bnPt + 'pt">' + esc(A(d.nameBn)) + '</div>' : '') +
+      (A(d.estd) ? '<div class="ph-estd">Estd. ' + esc(A(d.estd)) + '</div>' : '') +
+      '</div>' + contact + '</div></div>';
+    return '<div class="' + (CFG.wrapClass || 'padlh-wrap') + '" data-padlh="1">' + head + '</div>';
+  };
+  /* used by sb.html: pad when ON, otherwise the old blank 8.5 cm space */
+  window.padlhSlot = function(){
+    return window.padlhHtml() || '<div class="cas-letterhead-space" title="Blank space reserved for pre-printed school letterhead pad (min 8.5cm from top of page)"></div>';
+  };
+
+  /* ---- wiring ---- */
+  function wire(){
+    var u = $('padUdise');
+    if (u && !u.__padlh){
+      u.__padlh = true; prevUdise = dig(u.value);
+      u.addEventListener('focus', function(){ prevUdise = dig(u.value); });
+      u.addEventListener('input', function(){ var k = dig(u.value); if (k.length >= 11 && k !== lastKey){ lastKey = k; window.padlhFetch(false); } });
+      u.addEventListener('change', function(){ var k = dig(u.value); if (k.length >= 5 && k !== lastKey){ lastKey = k; window.padlhFetch(false); } });
+    }
+    ['padUdise','padNameBn','padEstd','padIndexNo','padHsCode','padVtcCode','padLandline', CFG.nameId, CFG.addrId, CFG.emailId, CFG.mobileId].forEach(function(id){
+      var e = id && $(id); if (e && !e.__padlhR){ e.__padlhR = true; e.addEventListener('change', remember); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  setTimeout(wire, 1500);   // fields that are moved into windows later keep their listeners; this only catches late ones
+})();
+</script>
+<script>
 /* Word-style manual editing (ported from sb.html) */
 (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -2772,6 +3058,19 @@ function newApptRecord(){
         box.style.cssText = 'position:absolute;left:-9999px;top:0;width:680px';
         var copy = document.createElement('div'); copy.className = 'wd-body'; copy.innerHTML = body.innerHTML;
         box.appendChild(copy); document.body.appendChild(box);
+        [].forEach.call(copy.querySelectorAll('[data-padlh]'), function (pad) {
+            function line(sel, pt, extra) {
+                var n = pad.querySelector(sel); if (!n) return '';
+                var parts = n.children.length ? [].map.call(n.children, function (k) { return k.textContent.trim(); }).filter(function (t) { return t && t !== '|'; }).join('  |  ') : n.textContent;
+                var d = document.createElement('div'); d.textContent = parts;
+                return '<p style="text-align:center;margin:0;font-size:' + pt + 'pt;' + (extra || '') + '">' + d.innerHTML + '</p>';
+            }
+            pad.outerHTML = line('.ph-info', 8.5, 'font-weight:bold') +
+                '<table width="100%" style="border-collapse:collapse"><tr><td style="border:2.25pt double #000;padding:3pt">' +
+                line('.ph-en', 17, 'font-weight:bold;text-transform:uppercase') + line('.ph-bn', 14, 'font-weight:bold') + line('.ph-estd', 9) +
+                line('.ph-addr', 10, 'font-weight:bold') + line('.ph-row', 8.5) + '</td></tr></table>' +
+                '<table width="100%"><tr><td style="font-size:10.5pt">Memo No. : ____________</td><td align="right" style="font-size:10.5pt">Date : ____________</td></tr></table>';
+        });
         [].slice.call(copy.querySelectorAll('*')).reverse().forEach(function (n) {
             var cs = window.getComputedStyle(n);
             if (n.hasAttribute('data-pb')) { n.outerHTML = BREAK; return; }
@@ -2886,6 +3185,7 @@ function newApptRecord(){
         ids.forEach(function (id) { var a = $(id); if (a && template[id] != null) a.innerHTML = template[id]; });   // let the generator find its own fields
         var r = origUpdate.apply(this, arguments);
         ids.forEach(function (id) { var a = $(id); if (a) { generated[id] = plain(a.innerHTML); a.innerHTML = override[id]; } });
+        DOCS.forEach(function (d) { window.padApply($(d[0]), d[0]); });
         Object.keys(entries).forEach(function (id) { try { entries[id].fill(); } catch (e) {} });
         return r;
     };
@@ -2924,7 +3224,7 @@ function newApptRecord(){
             ent.badge = function () { badge.style.display = override[id] != null ? '' : 'none'; };
             ent.fill = function () {
                 var g = genOf(id); body._orig = g;
-                if (!body.classList.contains('wd-edit')) { body.innerHTML = override[id] != null ? override[id] : g; }
+                if (!body.classList.contains('wd-edit')) { body.innerHTML = override[id] != null ? override[id] : g; window.padApply(body, id); }
                 ent.badge();
             };
             // refresh the copy just before it is opened / edited
