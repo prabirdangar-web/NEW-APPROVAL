@@ -2638,7 +2638,14 @@ window.padApply = function(root, id){
   if (page.dataset.padTop === undefined) page.dataset.padTop = page.style.paddingTop;
   var html = document.getElementById(box).checked ? window.padlhHtml() : '';
   page.style.paddingTop = html ? '10px' : page.dataset.padTop;
-  if (html) page.insertAdjacentHTML('afterbegin', html);
+  /* Memo No. / Date line: on every school letter, with or without letterhead (HOI Report has its own Proposal No. line).
+     A number typed in with Edit is kept. */
+  var old = root.querySelector('[data-memo]'), memo = '';
+  if (id !== 'printHoiReportArea') memo = old ? old.outerHTML :
+    '<div data-memo="1" style="display:flex;justify-content:space-between;margin:4px 0 14px;font-weight:bold;">' +
+    '<span>Memo No. : ______________________</span><span>Date : ______________</span></div>';
+  if (old) old.remove();
+  if (html || memo) page.insertAdjacentHTML('afterbegin', html + memo);
 };
 </script>
 <script>
@@ -3068,8 +3075,7 @@ window.padApply = function(root, id){
             pad.outerHTML = line('.ph-info', 8.5, 'font-weight:bold') +
                 '<table width="100%" style="border-collapse:collapse"><tr><td style="border:2.25pt double #000;padding:3pt">' +
                 line('.ph-en', 17, 'font-weight:bold;text-transform:uppercase') + line('.ph-bn', 14, 'font-weight:bold') + line('.ph-estd', 9) +
-                line('.ph-addr', 10, 'font-weight:bold') + line('.ph-row', 8.5) + '</td></tr></table>' +
-                '<table width="100%"><tr><td style="font-size:10.5pt">Memo No. : ____________</td><td align="right" style="font-size:10.5pt">Date : ____________</td></tr></table>';
+                line('.ph-addr', 10, 'font-weight:bold') + line('.ph-row', 8.5) + '</td></tr></table>';
         });
         [].slice.call(copy.querySelectorAll('*')).reverse().forEach(function (n) {
             var cs = window.getComputedStyle(n);
