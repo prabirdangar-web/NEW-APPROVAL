@@ -495,15 +495,15 @@
             <input type="text" id="manualVacancyText" value="Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]" oninput="updateAllForms()">
         </div>
         <!-- PREVIOUS INCUMBENT'S RESIGNATION LETTER (uses Replaced Employee Name above) -->
-        <div class="form-group">
+        <div class="form-group resignOnly">
             <label for="resignLetterDate">Previous Teacher's Resignation Letter - Date of Letter</label>
             <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
         </div>
-        <div class="form-group">
+        <div class="form-group resignOnly">
             <label for="resignEffDate">Resignation Effective From</label>
             <input type="text" id="resignEffDate" value="18.12.2019 (A.N.)" oninput="updateAllForms()">
         </div>
-        <div class="form-group" style="grid-column: span 2;">
+        <div class="form-group resignOnly" style="grid-column: span 2;">
             <label for="resignReason">Reason Stated in Resignation Letter</label>
             <input type="text" id="resignReason" value="personal reasons" oninput="updateAllForms()">
         </div>
@@ -812,7 +812,7 @@
         <button type="button" class="btn-print-di" onclick="printDiLetterOnly()">Print DI Letter Only</button>
         <button type="button" class="btn-print-nonlit" onclick="printNonLitCertOnly()">Print Non-Litigation Cert Only</button>
         <button type="button" class="btn-print-iosms" onclick="printIosmsLetterOnly()">Print IOSMS Profile Letter Only</button>
-        <button type="button" class="btn-print-nonlit" onclick="printResignationLetterOnly()">Print Previous Resignation Letter Only</button>
+        <button type="button" class="btn-print-nonlit resignOnly" onclick="printResignationLetterOnly()">Print Previous Resignation Letter Only</button>
         <button type="button" class="btn-print-jr" onclick="printJoiningReportOnly()">Print Joining Report Only</button>
         <button type="button" class="btn-print-app" onclick="printApprovalFormOnly()">Print Approval Form Only</button>
         <button type="button" class="btn-print-sb" onclick="printServiceBookOnly()">Print Service Book Entry Only</button>
@@ -1651,7 +1651,13 @@
         autoFetchBasic();
     }
 
+    function applyResignVisibility() {
+        const show = document.getElementById('vacancyType').value === 'resignation';
+        document.querySelectorAll('.resignOnly').forEach(el => { el.style.display = show ? '' : 'none'; });
+    }
+
     function handleVacancyTypeChange() {
+        applyResignVisibility();
         const vType = document.getElementById('vacancyType').value;
         const nameGroup = document.getElementById('replacedNameGroup');
         const detailsGroup = document.getElementById('replacedDetailsGroup');
@@ -2236,7 +2242,8 @@
 
         document.querySelectorAll('.printQualBody').forEach(el => el.innerHTML = qualHTML);
 
-        // Previous teacher's resignation letter
+        // Previous teacher's resignation letter (only for the Resignation case)
+        applyResignVisibility();
         const rlRaw = document.getElementById('resignLetterDate').value;
         const rlFmt = rlRaw ? rlRaw.split('-').reverse().join('-') : '';
         setTxt('printResignLetterDate', rlFmt);
@@ -2380,7 +2387,11 @@
         const ids = ['printFileCoverArea', 'printDiLetterArea', 'printNonLitCertArea', 'printResignationLetterArea', 'printIosmsLetterArea', 'printJoiningReportArea', 'printApprovalArea', 'printServiceBookArea', 'printHoiReportArea'];
         ids.forEach(id => {
             const el = document.getElementById(id);
-            if (el) el.style.display = (targetId === 'all' || targetId === id) ? 'block' : 'none';
+            if (el) {
+                let show = (targetId === 'all' || targetId === id);
+                if (id === 'printResignationLetterArea' && targetId === 'all' && document.getElementById('vacancyType').value !== 'resignation') show = false;
+                el.style.display = show ? 'block' : 'none';
+            }
         });
     }
 
@@ -3281,7 +3292,7 @@ window.padApply = function(root, id){
         var list = [];
         DOCS.forEach(function (d) {
             var id = d[0], area = $(id); if (!area) return;
-            var card = document.createElement('div'); card.className = 'wd-card';
+            var card = document.createElement('div'); card.className = 'wd-card' + (id === 'printResignationLetterArea' ? ' resignOnly' : '');
             var body = document.createElement('div');
             var ent = { };
             var c = ctl(body, d[1], function () {
@@ -3312,6 +3323,7 @@ window.padApply = function(root, id){
             card.appendChild(c.el); card.appendChild(body); host.appendChild(card);
             entries[id] = ent; list.push(c); ent.fill();
         });
+        if (window.applyResignVisibility) window.applyResignVisibility();
         if (list.length) master(host, host.firstChild, list, 'All ' + list.length + ' documents (collapsed by default):');
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
