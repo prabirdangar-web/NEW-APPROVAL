@@ -716,6 +716,20 @@
         </div>
         <!-- RESIGNATION LETTER FROM PREVIOUS EMPLOYMENT (shown only for in-service cases with Previous Experience filled) -->
         <div class="form-group resignOnly">
+            <label for="resignPrevHoi">Previous HOI Status (addressee of resignation letter)</label>
+            <select id="resignPrevHoi" onchange="updateAllForms()">
+                <option value="Head of the Institution" selected>Head of the Institution</option>
+                <option value="Headmaster">Headmaster</option>
+                <option value="Headmistress">Headmistress</option>
+                <option value="Teacher-In-Charge">Teacher-In-Charge</option>
+                <option value="__other__">Other Department / Office (type below)</option>
+            </select>
+        </div>
+        <div class="form-group resignOnly" id="resignPrevHoiOtherGroup" style="display:none;">
+            <label for="resignPrevHoiOther">Addressee Designation &amp; Office (other department)</label>
+            <input type="text" id="resignPrevHoiOther" placeholder="e.g. Circle Project Officer, Taldangra East Circle" oninput="updateAllForms()">
+        </div>
+        <div class="form-group resignOnly">
             <label for="resignPrevPost">Post Held in Previous Employment</label>
             <input type="text" id="resignPrevPost" value="Assistant Teacher" oninput="updateAllForms()">
         </div>
@@ -1003,7 +1017,7 @@
 
         <p style="margin: 0;">To</p>
         <p style="margin: 0 0 0 30px; line-height: 1.6;">
-            The Head of the Institution,<br>
+            The <span class="printResignPrevHoi">Head of the Institution</span>,<br>
             <strong class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</strong>
         </p>
 
@@ -1668,6 +1682,8 @@
     function applyResignVisibility() {
         const show = resignLetterApplies();
         document.querySelectorAll('.resignOnly').forEach(el => { el.style.display = show ? '' : 'none'; });
+        const og = document.getElementById('resignPrevHoiOtherGroup');
+        if (og) og.style.display = (show && document.getElementById('resignPrevHoi').value === '__other__') ? '' : 'none';
     }
 
     function handleVacancyTypeChange() {
@@ -2262,6 +2278,8 @@
         const rlFmt = rlRaw ? rlRaw.split('-').reverse().join('-') : '';
         setTxt('printResignLetterDate', rlFmt);
         setTxt('printResignPrevInst', document.getElementById('prevExp').value.split(';')[0].trim());
+        const rph = document.getElementById('resignPrevHoi').value;
+        setTxt('printResignPrevHoi', rph === '__other__' ? document.getElementById('resignPrevHoiOther').value.trim() : rph);
         setTxt('printResignPrevPost', document.getElementById('resignPrevPost').value.trim());
         setTxt('printResignEff', document.getElementById('resignEffDate').value.replace(/\(?\s*a\.?\s*n\.?\s*\)?/ig,'').trim());
         setTxt('printResignWef', document.getElementById('resignWefDate').value.trim());
@@ -2368,7 +2386,7 @@
         if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
         const f = data.fields;
         // Clear the previous person's details so two records never mix
-        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignWefDate','resignReason','resignPrevPost','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignWefDate','resignReason','resignPrevPost','resignPrevHoiOther','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
         for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
         const set = () => formFields().forEach(e => {
             if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
