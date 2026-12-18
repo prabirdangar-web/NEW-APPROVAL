@@ -494,19 +494,6 @@
             <label for="manualVacancyText">Custom Vacancy Narrative (Manual Text)</label>
             <input type="text" id="manualVacancyText" value="Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]" oninput="updateAllForms()">
         </div>
-        <!-- PREVIOUS INCUMBENT'S RESIGNATION LETTER (uses Replaced Employee Name above) -->
-        <div class="form-group resignOnly">
-            <label for="resignLetterDate">Previous Teacher's Resignation Letter - Date of Letter</label>
-            <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
-        </div>
-        <div class="form-group resignOnly">
-            <label for="resignEffDate">Resignation Effective From</label>
-            <input type="text" id="resignEffDate" value="18.12.2019 (A.N.)" oninput="updateAllForms()">
-        </div>
-        <div class="form-group resignOnly" style="grid-column: span 2;">
-            <label for="resignReason">Reason Stated in Resignation Letter</label>
-            <input type="text" id="resignReason" value="personal reasons" oninput="updateAllForms()">
-        </div>
     </div>
 
     <!-- SECTION 4: RESIDENTIAL ADDRESS -->
@@ -727,6 +714,23 @@
             <label for="prevExp">Previous Experience (If In-Service)</label>
             <input type="text" id="prevExp" value="SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA ; 24-02-2012 TO 23-02-2021" oninput="updateAllForms()">
         </div>
+        <!-- RESIGNATION LETTER FROM PREVIOUS EMPLOYMENT (shown only for in-service cases with Previous Experience filled) -->
+        <div class="form-group resignOnly">
+            <label for="resignPrevPost">Post Held in Previous Employment</label>
+            <input type="text" id="resignPrevPost" value="Assistant Teacher" oninput="updateAllForms()">
+        </div>
+        <div class="form-group resignOnly">
+            <label for="resignLetterDate">Resignation Letter to Previous Employer - Date of Letter</label>
+            <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
+        </div>
+        <div class="form-group resignOnly">
+            <label for="resignEffDate">Resignation Effective From (last working day)</label>
+            <input type="text" id="resignEffDate" value="23-02-2021 (A.N.)" oninput="updateAllForms()">
+        </div>
+        <div class="form-group resignOnly">
+            <label for="resignReason">Reason Stated</label>
+            <input type="text" id="resignReason" value="joining a new post in another school on the recommendation of the West Bengal Central School Service Commission" oninput="updateAllForms()">
+        </div>
     </div>
 
     <div class="grid-inputs"><div class="form-group"><label for="postNature">Nature of Post (printed as "against a ___ post")</label><input value="Permanent" type="text" id="postNature" oninput="updateAllForms()"></div>
@@ -812,7 +816,7 @@
         <button type="button" class="btn-print-di" onclick="printDiLetterOnly()">Print DI Letter Only</button>
         <button type="button" class="btn-print-nonlit" onclick="printNonLitCertOnly()">Print Non-Litigation Cert Only</button>
         <button type="button" class="btn-print-iosms" onclick="printIosmsLetterOnly()">Print IOSMS Profile Letter Only</button>
-        <button type="button" class="btn-print-nonlit resignOnly" onclick="printResignationLetterOnly()">Print Previous Resignation Letter Only</button>
+        <button type="button" class="btn-print-nonlit resignOnly" onclick="printResignationLetterOnly()">Print Resignation (Previous Employment) Only</button>
         <button type="button" class="btn-print-jr" onclick="printJoiningReportOnly()">Print Joining Report Only</button>
         <button type="button" class="btn-print-app" onclick="printApprovalFormOnly()">Print Approval Form Only</button>
         <button type="button" class="btn-print-sb" onclick="printServiceBookOnly()">Print Service Book Entry Only</button>
@@ -995,20 +999,19 @@
 
         <p style="margin: 0;">To</p>
         <p style="margin: 0 0 0 30px; line-height: 1.6;">
-            The <span class="printHoiDesignation">Headmaster / Headmistress / Teacher-In-Charge</span>,<br>
-            <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong><br>
-            <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span>
+            The Head of the Institution,<br>
+            <strong class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</strong>
         </p>
 
-        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printDesignation">Assistant Teacher</span> (<span class="printSubjectName">Physics</span>) w.e.f. <span class="printResignEff">18.12.2019 (A.N.)</span>.</strong></p>
+        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printResignPrevPost">Assistant Teacher</span> w.e.f. <span class="printResignEff">23-02-2021 (A.N.)</span>.</strong></p>
 
         <p style="margin: 0 0 14px 0;">Sir / Madam,</p>
 
         <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            With due respect and humble submission, I, <strong class="printResignName">Tushar Kanti Tapadar</strong>, <span class="printDesignation">Assistant Teacher</span> in subject <span class="printSubjectName">Physics</span> of your school, do hereby tender my resignation from the said post and from the service of this school with effect from <strong class="printResignEff">18.12.2019 (A.N.)</strong> due to <span class="printResignReason">personal reasons</span>.
+            With due respect and humble submission, I, <strong class="printAppName">Swapna Mahanti</strong>, <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span>, presently working as <span class="printResignPrevPost">Assistant Teacher</span> in your institution, do hereby tender my resignation from the said post and from the service of your institution with effect from <strong class="printResignEff">23-02-2021 (A.N.)</strong>, on account of <span class="printResignReason">joining a new post in another school</span>.
         </p>
         <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            I, therefore, request you kindly to accept my resignation and to relieve me from the service of this school from the above-mentioned date. I further request you to take necessary steps for settlement of my dues, if any, and for issuing the necessary papers.
+            I, therefore, request you kindly to accept my resignation, to relieve me from the service of your institution from the above-mentioned date, and to issue the Release Order, Last Pay Certificate (LPC) and other necessary papers so that I may join <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> as <span class="printDesignation">Assistant Teacher</span>.
         </p>
         <p style="margin: 0 0 70px 0; text-indent: 40px;">Thanking you,</p>
 
@@ -1016,8 +1019,8 @@
             <div style="width: 50%;">
                 <p style="margin: 0 0 4px 0;">Yours faithfully,</p>
                 <p style="margin: 40px 0 0 0;">--------------------------------------------------</p>
-                <p style="margin: 0; font-weight: bold;"><span class="printResignName">Tushar Kanti Tapadar</span></p>
-                <p style="margin: 0;"><span class="printDesignation">Assistant Teacher</span>, <span class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</span></p>
+                <p style="margin: 0; font-weight: bold;"><span class="printAppName">Swapna Mahanti</span></p>
+                <p style="margin: 0;"><span class="printResignPrevPost">Assistant Teacher</span>, <span class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span></p>
             </div>
         </div>
     </div>
@@ -1651,8 +1654,12 @@
         autoFetchBasic();
     }
 
+    function resignLetterApplies() {
+        return document.getElementById('appType').value !== 'fresh' && document.getElementById('prevExp').value.trim() !== '';
+    }
+
     function applyResignVisibility() {
-        const show = document.getElementById('vacancyType').value === 'resignation';
+        const show = resignLetterApplies();
         document.querySelectorAll('.resignOnly').forEach(el => { el.style.display = show ? '' : 'none'; });
     }
 
@@ -2242,12 +2249,13 @@
 
         document.querySelectorAll('.printQualBody').forEach(el => el.innerHTML = qualHTML);
 
-        // Previous teacher's resignation letter (only for the Resignation case)
+        // Resignation letter to previous employer (only for in-service cases with Previous Experience filled)
         applyResignVisibility();
         const rlRaw = document.getElementById('resignLetterDate').value;
         const rlFmt = rlRaw ? rlRaw.split('-').reverse().join('-') : '';
         setTxt('printResignLetterDate', rlFmt);
-        setTxt('printResignName', document.getElementById('replacedStaffName').value.trim());
+        setTxt('printResignPrevInst', document.getElementById('prevExp').value.split(';')[0].trim());
+        setTxt('printResignPrevPost', document.getElementById('resignPrevPost').value.trim());
         setTxt('printResignEff', document.getElementById('resignEffDate').value.trim());
         setTxt('printResignReason', document.getElementById('resignReason').value.trim());
 
@@ -2352,7 +2360,7 @@
         if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
         const f = data.fields;
         // Clear the previous person's details so two records never mix
-        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignReason','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignReason','resignPrevPost','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
         for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
         const set = () => formFields().forEach(e => {
             if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
@@ -2389,7 +2397,7 @@
             const el = document.getElementById(id);
             if (el) {
                 let show = (targetId === 'all' || targetId === id);
-                if (id === 'printResignationLetterArea' && targetId === 'all' && document.getElementById('vacancyType').value !== 'resignation') show = false;
+                if (id === 'printResignationLetterArea' && targetId === 'all' && !resignLetterApplies()) show = false;
                 el.style.display = show ? 'block' : 'none';
             }
         });
@@ -3240,7 +3248,7 @@ window.padApply = function(root, id){
         ['printFileCoverArea', 'File Cover'],
         ['printDiLetterArea', 'DI Letter'],
         ['printNonLitCertArea', 'Non-Litigation Certificate'],
-        ['printResignationLetterArea', 'Previous Teacher Resignation Letter'],
+        ['printResignationLetterArea', 'Resignation Letter (Previous Employment)'],
         ['printIosmsLetterArea', 'IOSMS Profile Letter'],
         ['printJoiningReportArea', 'Joining Report'],
         ['printApprovalArea', 'Approval Form'],
