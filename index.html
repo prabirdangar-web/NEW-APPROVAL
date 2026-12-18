@@ -724,8 +724,12 @@
             <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
         </div>
         <div class="form-group resignOnly">
-            <label for="resignEffDate">Resignation Effective From (last working day)</label>
+            <label for="resignEffDate">Resigned On (last working day, e.g. 21-12-2026 (A.N.))</label>
             <input type="text" id="resignEffDate" value="23-02-2021 (A.N.)" oninput="updateAllForms()">
+        </div>
+        <div class="form-group resignOnly">
+            <label for="resignWefDate">Resignation Effect From (e.g. 22-12-2026)</label>
+            <input type="text" id="resignWefDate" value="24-02-2021" oninput="updateAllForms()">
         </div>
         <div class="form-group resignOnly">
             <label for="resignReason">Cause / Reason of Resignation</label>
@@ -1003,7 +1007,7 @@
             <strong class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</strong>
         </p>
 
-        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printResignPrevPost">Assistant Teacher</span> w.e.f. <span class="printResignEff">23-02-2021 (A.N.)</span>.</strong></p>
+        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printResignPrevPost">Assistant Teacher</span> w.e.f. <span class="printResignWef">24-02-2021</span>.</strong></p>
 
         <p style="margin: 0 0 14px 0;">Sir / Madam,</p>
 
@@ -1011,10 +1015,10 @@
             In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>, I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, presently working as <span class="printResignPrevPost">Assistant Teacher</span> in your institution, have been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span>, and I am to join the said post on <strong class="printAppDoj">24-02-2021</strong>.
         </p>
         <p style="text-align: justify; line-height: 1.8; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            In view of the above (cause of resignation: <span class="printResignReason">my appointment to a new post in another school</span>), I do hereby tender my resignation from the said post and from the service of your institution with effect from <strong class="printResignEff">23-02-2021 (A.N.)</strong>.
+            In view of the above (cause of resignation: <span class="printResignReason">my appointment to a new post in another school</span>), I do hereby tender my resignation from the said post and from the service of your institution on <strong class="printResignEff">23-02-2021 (A.N.)</strong>, with effect from <strong class="printResignWef">24-02-2021</strong>.
         </p>
         <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            I, therefore, request you kindly to accept my resignation, to relieve me from the service of your institution from the above-mentioned date, and to issue the Release Order, Last Pay Certificate (LPC) and other necessary papers so that I may join <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> as <span class="printDesignation">Assistant Teacher</span>.
+            I, therefore, request you kindly to accept my resignation, to relieve me from the service of your institution with effect from the above-mentioned date, and to issue the Release Order, Last Pay Certificate (LPC) and other necessary papers so that I may join <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> as <span class="printDesignation">Assistant Teacher</span>.
         </p>
         <p style="margin: 0 0 70px 0; text-indent: 40px;">Thanking you,</p>
 
@@ -2260,6 +2264,7 @@
         setTxt('printResignPrevInst', document.getElementById('prevExp').value.split(';')[0].trim());
         setTxt('printResignPrevPost', document.getElementById('resignPrevPost').value.trim());
         setTxt('printResignEff', document.getElementById('resignEffDate').value.trim());
+        setTxt('printResignWef', document.getElementById('resignWefDate').value.trim());
         setTxt('printResignReason', document.getElementById('resignReason').value.trim());
 
         // Update Screen Interactive Live Previews
@@ -2363,7 +2368,7 @@
         if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
         const f = data.fields;
         // Clear the previous person's details so two records never mix
-        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignReason','resignPrevPost','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignWefDate','resignReason','resignPrevPost','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
         for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
         const set = () => formFields().forEach(e => {
             if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
