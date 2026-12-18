@@ -724,11 +724,11 @@
             <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
         </div>
         <div class="form-group resignOnly">
-            <label for="resignEffDate">Resigned On (last working day, e.g. 21-12-2026 (A.N.))</label>
-            <input type="text" id="resignEffDate" value="23-02-2021 (A.N.)" oninput="updateAllForms()">
+            <label for="resignEffDate">Last Working Day - afternoon of (e.g. 21-12-2026)</label>
+            <input type="text" id="resignEffDate" value="23-02-2021" oninput="updateAllForms()">
         </div>
         <div class="form-group resignOnly">
-            <label for="resignWefDate">Resignation Effect From (e.g. 22-12-2026)</label>
+            <label for="resignWefDate">Resignation Effective From - forenoon of (e.g. 22-12-2026)</label>
             <input type="text" id="resignWefDate" value="24-02-2021" oninput="updateAllForms()">
         </div>
         <div class="form-group resignOnly">
@@ -1007,7 +1007,7 @@
             <strong class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</strong>
         </p>
 
-        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printResignPrevPost">Assistant Teacher</span> w.e.f. <span class="printResignWef">24-02-2021</span>.</strong></p>
+        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printResignPrevPost">Assistant Teacher</span> w.e.f. forenoon of <span class="printResignWef">24-02-2021</span>.</strong></p>
 
         <p style="margin: 0 0 14px 0;">Sir / Madam,</p>
 
@@ -1015,10 +1015,10 @@
             In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span>, I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, presently working as <span class="printResignPrevPost">Assistant Teacher</span> in your institution, have been appointed to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> against a <span class="printPostNature">Permanent</span> post in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span>, and I am to join the said post on <strong class="printAppDoj">24-02-2021</strong>.
         </p>
         <p style="text-align: justify; line-height: 1.8; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            In view of the above (cause of resignation: <span class="printResignReason">my appointment to a new post in another school</span>), I do hereby tender my resignation from the said post and from the service of your institution on <strong class="printResignEff">23-02-2021 (A.N.)</strong>, with effect from <strong class="printResignWef">24-02-2021</strong>.
+            With due respect, in view of the above (cause of resignation: <span class="printResignReason">my appointment to a new post in another school</span>), I formally tender my resignation from my position as <span class="printResignPrevPost">Assistant Teacher</span> at <span class="printResignPrevInst">SARENGA GIRLS H S, P.O.: SARENGA, Dist.: BANKURA</span>, effective from the forenoon of <strong class="printResignWef">24-02-2021</strong>. Accordingly, I request you to treat the afternoon of <strong class="printResignEff">23-02-2021</strong> as my last working session.
         </p>
         <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
-            I, therefore, request you kindly to accept my resignation, to relieve me from the service of your institution with effect from the above-mentioned date, and to issue the Release Order, Last Pay Certificate (LPC) and other necessary papers so that I may join <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> as <span class="printDesignation">Assistant Teacher</span>.
+            I, therefore, request you kindly to accept my resignation, to relieve me from the service of your institution accordingly, and to issue the Release Order, Last Pay Certificate (LPC) and other necessary papers so that I may join <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> as <span class="printDesignation">Assistant Teacher</span>.
         </p>
         <p style="margin: 0 0 70px 0; text-indent: 40px;">Thanking you,</p>
 
@@ -2263,7 +2263,7 @@
         setTxt('printResignLetterDate', rlFmt);
         setTxt('printResignPrevInst', document.getElementById('prevExp').value.split(';')[0].trim());
         setTxt('printResignPrevPost', document.getElementById('resignPrevPost').value.trim());
-        setTxt('printResignEff', document.getElementById('resignEffDate').value.trim());
+        setTxt('printResignEff', document.getElementById('resignEffDate').value.replace(/\(?\s*a\.?\s*n\.?\s*\)?/ig,'').trim());
         setTxt('printResignWef', document.getElementById('resignWefDate').value.trim());
         setTxt('printResignReason', document.getElementById('resignReason').value.trim());
 
