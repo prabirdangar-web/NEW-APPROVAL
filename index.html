@@ -494,6 +494,19 @@
             <label for="manualVacancyText">Custom Vacancy Narrative (Manual Text)</label>
             <input type="text" id="manualVacancyText" value="Tushar Kanti Tapadar ; Resigned on 18.12.2019 [a.n.]" oninput="updateAllForms()">
         </div>
+        <!-- PREVIOUS INCUMBENT'S RESIGNATION LETTER (uses Replaced Employee Name above) -->
+        <div class="form-group">
+            <label for="resignLetterDate">Previous Teacher's Resignation Letter - Date of Letter</label>
+            <input type="date" id="resignLetterDate" value="" onchange="updateAllForms()">
+        </div>
+        <div class="form-group">
+            <label for="resignEffDate">Resignation Effective From</label>
+            <input type="text" id="resignEffDate" value="18.12.2019 (A.N.)" oninput="updateAllForms()">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+            <label for="resignReason">Reason Stated in Resignation Letter</label>
+            <input type="text" id="resignReason" value="personal reasons" oninput="updateAllForms()">
+        </div>
     </div>
 
     <!-- SECTION 4: RESIDENTIAL ADDRESS -->
@@ -799,6 +812,7 @@
         <button type="button" class="btn-print-di" onclick="printDiLetterOnly()">Print DI Letter Only</button>
         <button type="button" class="btn-print-nonlit" onclick="printNonLitCertOnly()">Print Non-Litigation Cert Only</button>
         <button type="button" class="btn-print-iosms" onclick="printIosmsLetterOnly()">Print IOSMS Profile Letter Only</button>
+        <button type="button" class="btn-print-nonlit" onclick="printResignationLetterOnly()">Print Previous Resignation Letter Only</button>
         <button type="button" class="btn-print-jr" onclick="printJoiningReportOnly()">Print Joining Report Only</button>
         <button type="button" class="btn-print-app" onclick="printApprovalFormOnly()">Print Approval Form Only</button>
         <button type="button" class="btn-print-sb" onclick="printServiceBookOnly()">Print Service Book Entry Only</button>
@@ -969,6 +983,41 @@
                 <p style="margin:0;">--------------------------------------------------</p>
                 <p style="margin:0; font-weight:bold; font-size: 1.05rem;"><span class="printHoiDesignation">Headmaster / Headmistress / Teacher-In-Charge</span></p>
                 <p style="margin:0; font-size:0.95rem;"><span class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PRINT CONTAINER 2B: PREVIOUS TEACHER'S RESIGNATION LETTER ==================== -->
+<div id="printResignationLetterArea" class="print-view page-break">
+    <div class="doc-container" style="padding-top: 40px;">
+        <p style="margin: 0 0 22px 0; text-align: right; font-size: 1.05rem;">Date : <strong class="printResignLetterDate">__________</strong></p>
+
+        <p style="margin: 0;">To</p>
+        <p style="margin: 0 0 0 30px; line-height: 1.6;">
+            The <span class="printHoiDesignation">Headmaster / Headmistress / Teacher-In-Charge</span>,<br>
+            <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong><br>
+            <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span>
+        </p>
+
+        <p style="margin: 26px 0 22px 0; line-height: 1.6;"><strong>Subject : Resignation from the post of <span class="printDesignation">Assistant Teacher</span> (<span class="printSubjectName">Physics</span>) w.e.f. <span class="printResignEff">18.12.2019 (A.N.)</span>.</strong></p>
+
+        <p style="margin: 0 0 14px 0;">Sir / Madam,</p>
+
+        <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
+            With due respect and humble submission, I, <strong class="printResignName">Tushar Kanti Tapadar</strong>, <span class="printDesignation">Assistant Teacher</span> in subject <span class="printSubjectName">Physics</span> of your school, do hereby tender my resignation from the said post and from the service of this school with effect from <strong class="printResignEff">18.12.2019 (A.N.)</strong> due to <span class="printResignReason">personal reasons</span>.
+        </p>
+        <p style="text-align: justify; line-height: 1.9; font-size: 1.05rem; text-indent: 40px; margin: 0 0 14px 0;">
+            I, therefore, request you kindly to accept my resignation and to relieve me from the service of this school from the above-mentioned date. I further request you to take necessary steps for settlement of my dues, if any, and for issuing the necessary papers.
+        </p>
+        <p style="margin: 0 0 70px 0; text-indent: 40px;">Thanking you,</p>
+
+        <div style="display: flex; justify-content: flex-end;">
+            <div style="width: 50%;">
+                <p style="margin: 0 0 4px 0;">Yours faithfully,</p>
+                <p style="margin: 40px 0 0 0;">--------------------------------------------------</p>
+                <p style="margin: 0; font-weight: bold;"><span class="printResignName">Tushar Kanti Tapadar</span></p>
+                <p style="margin: 0;"><span class="printDesignation">Assistant Teacher</span>, <span class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</span></p>
             </div>
         </div>
     </div>
@@ -2187,6 +2236,14 @@
 
         document.querySelectorAll('.printQualBody').forEach(el => el.innerHTML = qualHTML);
 
+        // Previous teacher's resignation letter
+        const rlRaw = document.getElementById('resignLetterDate').value;
+        const rlFmt = rlRaw ? rlRaw.split('-').reverse().join('-') : '';
+        setTxt('printResignLetterDate', rlFmt);
+        setTxt('printResignName', document.getElementById('replacedStaffName').value.trim());
+        setTxt('printResignEff', document.getElementById('resignEffDate').value.trim());
+        setTxt('printResignReason', document.getElementById('resignReason').value.trim());
+
         // Update Screen Interactive Live Previews
         document.getElementById('screenNonLitPreview').innerHTML = document.getElementById('printNonLitCertArea').innerHTML;
         document.getElementById('screenIosmsPreview').innerHTML = document.getElementById('printIosmsLetterArea').innerHTML;
@@ -2288,7 +2345,7 @@
         if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
         const f = data.fields;
         // Clear the previous person's details so two records never mix
-        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignReason','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
         for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
         const set = () => formFields().forEach(e => {
             if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
@@ -2320,7 +2377,7 @@
     }
 
     function setPrintVisibility(targetId) {
-        const ids = ['printFileCoverArea', 'printDiLetterArea', 'printNonLitCertArea', 'printIosmsLetterArea', 'printJoiningReportArea', 'printApprovalArea', 'printServiceBookArea', 'printHoiReportArea'];
+        const ids = ['printFileCoverArea', 'printDiLetterArea', 'printNonLitCertArea', 'printResignationLetterArea', 'printIosmsLetterArea', 'printJoiningReportArea', 'printApprovalArea', 'printServiceBookArea', 'printHoiReportArea'];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = (targetId === 'all' || targetId === id) ? 'block' : 'none';
@@ -2328,7 +2385,7 @@
     }
 
     function restoreAllPrintDisplays() {
-        const ids = ['printFileCoverArea', 'printDiLetterArea', 'printNonLitCertArea', 'printIosmsLetterArea', 'printJoiningReportArea', 'printApprovalArea', 'printServiceBookArea', 'printHoiReportArea'];
+        const ids = ['printFileCoverArea', 'printDiLetterArea', 'printNonLitCertArea', 'printResignationLetterArea', 'printIosmsLetterArea', 'printJoiningReportArea', 'printApprovalArea', 'printServiceBookArea', 'printHoiReportArea'];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.style.display = 'block';
@@ -2365,6 +2422,13 @@
     function printNonLitCertOnly() {
         updateAllForms();
         setPrintVisibility('printNonLitCertArea');
+        window.print();
+        restoreAllPrintDisplays();
+    }
+
+    function printResignationLetterOnly() {
+        updateAllForms();
+        setPrintVisibility('printResignationLetterArea');
         window.print();
         restoreAllPrintDisplays();
     }
@@ -3165,6 +3229,7 @@ window.padApply = function(root, id){
         ['printFileCoverArea', 'File Cover'],
         ['printDiLetterArea', 'DI Letter'],
         ['printNonLitCertArea', 'Non-Litigation Certificate'],
+        ['printResignationLetterArea', 'Previous Teacher Resignation Letter'],
         ['printIosmsLetterArea', 'IOSMS Profile Letter'],
         ['printJoiningReportArea', 'Joining Report'],
         ['printApprovalArea', 'Approval Form'],
