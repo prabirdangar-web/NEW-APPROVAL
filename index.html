@@ -372,6 +372,7 @@
 <div class="form-group"><label for="apptIssueDate">Appointment Issue Date</label><input type="date" id="apptIssueDate" oninput="updateAllForms()"></div>
 <div class="form-group"><label for="joinDays">Joining Time Allowed (working days)</label><input type="number" id="joinDays" oninput="updateAllForms()"></div>
 <div class="form-group"><label for="holidayList">Holidays to skip (YYYY-MM-DD, comma separated)</label><input type="text" id="holidayList" oninput="updateAllForms()"></div>
+<div class="form-group"><label for="sanctionMemo">Post Sanctioning Memo No &amp; Date</label><input type="text" id="sanctionMemo" value="496-SE/S/4A-40/2022 dated 04-04-2023 of the School Education Department (Secondary Branch), Govt. of West Bengal" oninput="updateAllForms()"></div>
 <div class="form-group"><label for="confirmRule">Confirmation Rule</label><input type="text" id="confirmRule" oninput="updateAllForms()"></div>
     </div>
     <div id="joinDeadlineNote" class="rule-badge"></div>
@@ -1117,7 +1118,7 @@
         <p style="font-size: 1rem; font-weight: bold; margin-bottom: 15px;">Sir/Madam,</p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 20px;">
-            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span> I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> against a <span class="printPostNature">Permanent</span> post.
+            In reference with <span class="printReferenceClauseEng">the order of West Bengal Board of Secondary Education vide Memo No. <span class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</span></span> against the recommendation letter of the West Bengal Central School Service Commission vide Memo No: <span class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</span> I, <strong class="printAppName">Swapna Mahanti</strong> ; <span class="printRelTerm">Daughter Of</span> <span class="printAppFather">Ramkrishna Mahanti</span> Village : <span class="printAppVill">SRIPALLY BANKURA</span> P.O.: <span class="printAppPO">KENDUADIHI</span> P.S.: <span class="printAppPS">BANKURA</span> ; District : <span class="printAppDist">BANKURA</span> Pin : <span class="printAppPIN">722102</span>, joined in <strong class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</strong> ; <span class="printAppSchoolAddress">Vill- Taldangra, P.O.- Taldangra, Sub Div : Khatra , District- Bankura, Pin- 722152</span> to the post of <strong class="printDesignation">Assistant Teacher</strong> in <span class="printAcademicGroup">Language Group</span> in Subject - <span class="printSubjectName">Physics</span>, Academic Section: <span class="printAcademicSection">Upper Primary Level</span> in <span class="printMediumLang">Bengali Medium</span> on <strong class="printAppDoj">24-02-2021</strong> at <strong class="printJoiningTime">11:00 A.M.</strong> against a <span class="printPostNature">Permanent</span> post<span class="printSanctionClause"></span>.
         </p>
 
         <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 30px;">
@@ -1322,7 +1323,7 @@
                         <tr style="border-bottom: 1px solid #000;">
                             <td style="border-left: none;">(b) No. of post sanctioned as per Grant-in-Aid Memo</td>
                             <td style="text-align: center;">:</td>
-                            <td style="text-align: center; font-weight: bold; vertical-align: middle; border-right: none;">N.A.</td>
+                            <td style="text-align: center; font-weight: bold; vertical-align: middle; border-right: none;" class="printSanctionCell">N.A.</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #000;">
                             <td style="border-left: none;">(c) Existing number of teachers and the staff classified according to qualification.</td>
@@ -1577,7 +1578,8 @@
         "Police Verification Roll (PVR)",
         "Medical Certificate of Fitness",
         "No Litigation Certificate",
-        "Vacancy statement with supporting documents"
+        "Vacancy statement with supporting documents",
+        "Copy of Post Sanctioning Memo No. 496-SE/S/4A-40/2022 dated 04-04-2023 of S.E.D. (Secondary Branch), Govt. of W.B."
     ];
 
     let currentEnclosureList = [];
@@ -2054,7 +2056,14 @@
         });
     }
 
+    function getSanctionMemo() {
+        return document.getElementById('appType').value === 'special_ed' ? document.getElementById('sanctionMemo').value.trim() : '';
+    }
     function getVacancyTextFormatted() {
+        const memo = getSanctionMemo();
+        return getVacancyBaseText() + (memo ? ` (post sanctioned vide Memo No. ${memo})` : '');
+    }
+    function getVacancyBaseText() {
         const vType = document.getElementById('vacancyType').value;
         const name = document.getElementById('replacedStaffName').value.trim();
         const details = document.getElementById('replacedStaffDetails').value.trim();
@@ -2212,8 +2221,13 @@
         setTxt('printDocsFullBn', isSpecial ? 'পুলিশ ভেরিফিকেশন রোল (PVR), মেডিকেল ফিটনেস সার্টিফিকেট ও প্রযোজ্য ক্ষেত্রে ছাড়পত্র (Release Order) / পদত্যাগ গ্রহণপত্র' : 'ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)');
         const vt = v('vacancyType'), who = [v('replacedStaffName'), v('replacedStaffDetails')].filter(Boolean).join(' ; ');
         const vBn = {transfer:'-এর বদলিজনিত', resignation:'-এর পদত্যাগজনিত', retirement:'-এর অবসরজনিত', death:'-এর প্রয়াণজনিত'};
-        setTxt('printVacancyBn', vt === 'manual' ? (v('manualVacancyTextBn') || v('manualVacancyText')) : vt === 'fresh_post' ? 'নতুন অনুমোদিত পদজনিত' : who + vBn[vt]);
+        const vBnText = (vt === 'manual' ? (v('manualVacancyTextBn') || v('manualVacancyText')) : vt === 'fresh_post' ? 'নতুন অনুমোদিত পদজনিত' : who + vBn[vt]);
+        setTxt('printVacancyBn', vBnText + (getSanctionMemo() ? ` (পদ অনুমোদনের স্মারক নং ${getSanctionMemo()})` : ''));
         document.querySelectorAll('.printCondBn').forEach(e => e.innerText = isSpecial ? `শর্ত: এই নিয়োগ সাময়িক (Provisional) ও বদলিযোগ্য; ${v('confirmRule') || '__________'} অনুযায়ী স্থায়ীকরণের আদেশ পরে জারি হবে।` : '');
+
+        const sm = getSanctionMemo();
+        document.querySelectorAll('.printSanctionClause').forEach(e => e.innerText = sm ? ` sanctioned vide Memo No. ${sm}` : '');
+        document.querySelectorAll('.printSanctionCell').forEach(e => e.innerText = sm ? `Memo No. ${sm}` : 'N.A.');
 
         // Vacancy Formatted Text
         const vacancyFormatted = getVacancyTextFormatted();
