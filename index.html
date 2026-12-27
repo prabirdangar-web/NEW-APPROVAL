@@ -1323,7 +1323,7 @@
                         <tr style="border-bottom: 1px solid #000;">
                             <td style="border-left: none;">(b) No. of post sanctioned as per Grant-in-Aid Memo</td>
                             <td style="text-align: center;">:</td>
-                            <td style="text-align: center; font-weight: bold; vertical-align: middle; border-right: none;" class="printSanctionCell">N.A.</td>
+                            <td style="text-align: center; font-weight: bold; vertical-align: middle; border-right: none;">N.A.</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #000;">
                             <td style="border-left: none;">(c) Existing number of teachers and the staff classified according to qualification.</td>
@@ -2227,7 +2227,6 @@
 
         const sm = getSanctionMemo();
         document.querySelectorAll('.printSanctionClause').forEach(e => e.innerText = sm ? ` sanctioned vide Memo No. ${sm}` : '');
-        document.querySelectorAll('.printSanctionCell').forEach(e => e.innerText = sm ? `Memo No. ${sm}` : 'N.A.');
 
         // Vacancy Formatted Text
         const vacancyFormatted = getVacancyTextFormatted();
