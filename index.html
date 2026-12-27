@@ -468,6 +468,15 @@
         <strong>Date of Retirement (DOR):</strong> Loading...
     </div>
 
+    <h3>Bengali Version (HOI Report, Order, Resolution)</h3>
+    <div class="grid-inputs">
+        <div class="form-group"><label for="hoiLang">Print language</label><select id="hoiLang" onchange="updateAllForms()"><option value="both" selected>English + Bengali</option><option value="en">English only</option><option value="bn">Bengali only</option></select></div>
+        <div class="form-group"><label for="staffNameBn">Teacher's Name (Bengali)</label><input type="text" id="staffNameBn" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="fatherNameBn">Father's / Husband's Name (Bengali)</label><input type="text" id="fatherNameBn" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="schoolAddressBn">School Address (Bengali)</label><input type="text" id="schoolAddressBn" oninput="updateAllForms()"></div>
+        <div class="form-group"><label for="manualVacancyTextBn">Custom Vacancy Text (Bengali)</label><input type="text" id="manualVacancyTextBn" oninput="updateAllForms()"></div>
+    </div>
+
     <!-- SECTION 3: VACANCY REASON -->
     <h3>3. Vacancy Reason & Replaced Employee Details</h3>
     <div class="grid-inputs">
@@ -1392,8 +1401,9 @@
 
 <!-- ==================== PRINT CONTAINER 7: HOI REPORT & ADMINISTRATOR ORDER / BENGALI MC RESOLUTION ==================== -->
 <div id="printHoiReportArea" class="print-view page-break">
-    <div class="doc-container">
-        <!-- SECTION A: HOI REPORT -->
+<div class="doc-container">
+<div id="enDocPage">
+<!-- SECTION A: HOI REPORT -->
         <h3 class="text-center bold" style="margin: 0 0 8px 0; text-decoration: underline; text-transform: uppercase; font-size: 1.1rem;">HOI Report</h3>
         <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold;">
             <span>Proposal No. ____________________</span>
@@ -1416,10 +1426,9 @@
             </div>
         </div>
 
-        <hr style="border: none; border-top: 2px dashed #000; margin: 25px 0;">
-
-        <!-- SECTION B1: ENGLISH ADMINISTRATOR ORDER (Shown ONLY when "Administrator" selected) -->
-        <div id="englishAdminOrderSection">
+        
+<!-- SECTION B1: ENGLISH ADMINISTRATOR ORDER (Shown ONLY when "Administrator" selected) -->
+        <div id="englishAdminOrderSection" style="page-break-before:always; break-before:page;">
             <h3 class="text-center bold" style="margin: 0 0 8px 0; text-decoration: underline; text-transform: uppercase; font-size: 1.1rem;">Administrator Order</h3>
             <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold;">
                 <span>Order No. ____________________</span>
@@ -1447,35 +1456,14 @@
             </div>
         </div>
 
-        <!-- SECTION B2: BENGALI MC RESOLUTION (Shown ONLY when "Managing Committee" or "Ad-hoc Committee" selected) -->
-        <div id="bengaliMcResSection" style="display: none;">
-            <h3 class="text-center bold" style="margin: 0 0 8px 0; text-decoration: underline; font-size: 1.15rem;" id="printBengaliMcHeading">ম্যানেজিং কমিটির সভার প্রস্তাব / রেজোলিউশন</h3>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold; font-size: 0.95rem;">
-                <span>রেজোলিউশন নং: ____________________</span>
-                <span>তারিখ: ____________________</span>
-            </div>
-
-            <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 12px; font-size: 0.95rem;">
-                <strong>প্রস্তাব:</strong> বিদ্যালয়ের <span class="printHoiDesignation">ভারপ্রাপ্ত প্রধান শিক্ষক</span> মহাশয়ের রিপোর্ট এবং দাখিলকৃত যোগদানপত্র (Joining Report), <span class="printDocsBn">ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)</span> পরীক্ষা ও পর্যবেক্ষণপূর্বক সর্বসম্মতিক্রমে প্রস্তাব গৃহীত হইল যে—
-            </p>
-
-            <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 12px; font-size: 0.95rem;">
-                <span class="printReferenceClauseBn">পশ্চিমবঙ্গ মধ্যশিক্ষা পর্ষদের নিয়োগপত্র স্মারক নং <strong class="printWbbseMemo">WBBSE/Utsashree/BNK/GT/AT-00109 dated 20.09.2021</strong></span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">04672/6962/16/GT/CSSC/Utsashree/2021 dated 16.09.2021</strong> অনুযায়ী <strong class="printAppName">Swapna Mahanti</strong>; পিতা/স্বামী: <span class="printAppFather">Ramkrishna Mahanti</span>, গ্রাম: <span class="printAppVill">SRIPALLY BANKURA</span>, পো: <span class="printAppPO">KENDUADIHI</span>, থানা: <span class="printAppPS">BANKURA</span>, জেলা: <span class="printAppDist">BANKURA</span>, পিন: <span class="printAppPIN">722102</span>-কে এই বিদ্যালয়ে <strong class="printDesignation">Assistant Teacher</strong> পদে [বিষয়: <strong class="printSubjectName">Physics</strong>, বিভাগ: <span class="printAcademicGroup">Language Group</span>, স্তর: <span class="printAcademicSection">Upper Primary Level</span>, মাধ্যম: <span class="printMediumLang">Bengali Medium</span>] <span class="printPostNatureBn">স্থায়ী</span> শূন্যপদে <span class="printVacancyFormattedClause">consequent upon the transfer of Tushar Kanti Tapadar</span> হিসাবে আজ <strong class="printAppDoj">24-02-2021</strong> তারিখ পূর্বাহ্ন / অপরাহ্ন <strong class="printJoiningTime">11:00 A.M.</strong> ঘটিকায় যোগদানপত্র গ্রহণ ও অনুমোদন করা হইল।
-            </p>
-
-            <p style="text-align: justify; text-indent: 30px; line-height: 1.6; margin-bottom: 30px; font-size: 0.95rem;">
-                উক্ত শিক্ষকের/শিক্ষিকার যোগদানের বিষয়টি সর্বসম্মতিক্রমে অনুমোদিত হইল এবং জেলা বিদ্যালয় পরিদর্শক (মাঃ শিঃ), <strong class="printDiDistrict">Bankura</strong> মহাশয়ের নিকট হইতে নিয়োগের চূড়ান্ত অনুমোদনের (Approval of Appointment) জন্য প্রয়োজনীয় যাবতীয় কাগজপত্র প্রেরণের নিমিত্ত <span class="printHoiDesignation">ভারপ্রাপ্ত প্রধান শিক্ষক</span> মহাশয়কে সর্বসম্মতভাবে ক্ষমতা প্রদান করা হইল।
-            </p>
-
-            <div style="display: flex; justify-content: flex-end; margin-top: 40px;">
-                <div class="text-center" style="width: 50%;">
-                    <p style="margin:0;">--------------------------------------------------</p>
-                    <p style="margin:0; font-weight:bold; font-size: 0.98rem;" id="printBengaliSignatoryTitle">সভাপতি / সম্পাদক, ম্যানেজিং কমিটি</p>
-                    <p style="margin:0; font-size:0.85rem;"><span class="printAppSchoolName">Taldangra Fulmati High School[H.S.]</span></p>
-                </div>
-            </div>
-        </div>
-    </div>
+        <div id="englishMcResSection" style="display:none; page-break-before:always; break-before:page;"><h3 style="text-align:center; font-weight:bold; margin:0 0 8px; text-decoration:underline; font-size:1.1rem;" id="printEnglishMcHeading">Resolution of the Managing Committee</h3><div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;"><span>Resolution No. ____________________</span><span>Date: ____________________</span></div><p style="margin:0 0 6px;">Venue: ____________________ &nbsp; Time: ____________</p><p style="margin:0 0 6px;">Presided over by: ____________________</p><p style="font-weight:bold; margin:8px 0 4px;">Members present:</p><table style="width:100%; border-collapse:collapse; margin-bottom:10px;"><tr><th style="border:1px solid #000; padding:3px;">Sl.</th><th style="border:1px solid #000; padding:3px;">Name</th><th style="border:1px solid #000; padding:3px;">Designation</th><th style="border:1px solid #000; padding:3px;">Signature</th></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">1</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">2</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">3</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">4</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">5</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">6</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr></table><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><strong>Agenda:</strong> Acceptance and approval of the joining of <strong class="printAppName">__________</strong> as <span class="printDesignation">__________</span>.</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><strong>Resolution:</strong> Having examined the report of the <span class="printHoiDesignation">__________</span>, the Joining Report, <span class="printRelDocs">__________</span> and other related records, it is resolved unanimously that:</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">In reference with <span class="printReferenceClauseEng">__________</span> against the recommendation of the West Bengal Central School Service Commission vide Memo No. <strong class="printSscMemo">__________</strong>, the joining of <strong class="printAppName">__________</strong>, <span class="printRelTerm">__________</span> <span class="printAppFather">__________</span>, Village: <span class="printAppVill">__________</span>, P.O.: <span class="printAppPO">__________</span>, P.S.: <span class="printAppPS">__________</span>, District: <span class="printAppDist">__________</span>, PIN: <span class="printAppPIN">__________</span>, to the post of <strong class="printDesignation">__________</strong> [Subject: <span class="printSubjectName">__________</span>, Group: <span class="printAcademicGroup">__________</span>, Level: <span class="printAcademicSection">__________</span>, Medium: <span class="printMediumLang">__________</span>] in <span class="printAppSchoolName">__________</span> against a <span class="printPostNature">__________</span> post (<span class="printVacancyFormattedClause">__________</span>) on <strong class="printAppDoj">__________</strong> at <span class="printJoiningTime">__________</span> is accepted and approved.</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">The <span class="printHoiDesignation">__________</span> is empowered to send all necessary papers to the D.I./S (S.E.), <span class="printDiDistrict">__________</span>, for approval of the appointment.</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">Condition: <span class="printCondition">N.A.</span></p><div style="display:flex; justify-content:flex-end; margin-top:34px;"><div style="width:55%; text-align:center;"><p style="margin:0;">----------------------------------------</p><p style="margin:0; font-weight:bold;"><span id="printEnglishSignatoryTitle">President / Secretary, Managing Committee</span><br><span class="printAppSchoolName">__________</span></p></div></div></div>
+</div>
+<div id="bnDocPage">
+<h3 style="text-align:center; font-weight:bold; margin:0 0 8px; text-decoration:underline; font-size:1.1rem;" >প্রতিষ্ঠান প্রধানের প্রতিবেদন (HOI Report)</h3><div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;"><span>প্রস্তাব নং: ____________________</span><span>তারিখ: ____________________</span></div><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printReferenceClauseBn">__________</span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">__________</strong> অনুযায়ী <strong class="printNameBn">__________</strong>, পিতা/স্বামী: <span class="printFatherBn">__________</span>, গ্রাম: <span class="printAppVill">__________</span>, পোঃ <span class="printAppPO">__________</span>, থানা: <span class="printAppPS">__________</span>, জেলা: <span class="printAppDist">__________</span>, পিন: <span class="printAppPIN">__________</span>, <span class="printSchoolBn">__________</span>, <span class="printAddrBn">__________</span> বিদ্যালয়ে <span class="printVacancyBn">__________</span> <span class="printPostBn">__________</span> শূন্যপদে <strong class="printDesigBn">__________</strong> পদে [বিষয়: <span class="printSubjectBn">__________</span>, বিভাগ: <span class="printGroupBn">__________</span>, স্তর: <span class="printSectionBn">__________</span>, মাধ্যম: <span class="printMediumBn">__________</span>] <strong class="printAppDoj">__________</strong> তারিখে <span class="printJoiningTime">__________</span> ঘটিকায় যোগদান করেছেন।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">যোগদানপত্র, <span class="printDocsFullBn">__________</span> এবং অন্যান্য প্রাসঙ্গিক কাগজপত্র, জেলা বিদ্যালয় পরিদর্শক (মাঃ শিঃ), <span class="printDiBn">__________</span>-এর নিকট হইতে <strong class="printAppDoj">__________</strong> তারিখ হইতে উক্ত পদে তাঁর যোগদান ও নিয়োগের অনুমোদনের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য পেশ করা হইল।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printCondBn"></span></p><div style="display:flex; justify-content:flex-end; margin-top:34px;"><div style="width:55%; text-align:center;"><p style="margin:0;">----------------------------------------</p><p style="margin:0; font-weight:bold;"><span class="printHoiBn">__________</span><br><span class="printSchoolBn">__________</span></p></div></div>
+<div id="bengaliAdminOrderSection" style="page-break-before:always; break-before:page;"><h3 style="text-align:center; font-weight:bold; margin:0 0 8px; text-decoration:underline; font-size:1.1rem;" >প্রশাসকের আদেশনামা</h3><div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;"><span>আদেশ নং: ____________________</span><span>তারিখ: ____________________</span></div><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">এই বিদ্যালয়ের <strong class="printDesigBn">__________</strong> <strong class="printNameBn">__________</strong>-এর নিয়োগ অনুমোদন সংক্রান্ত প্রতিষ্ঠান প্রধানের প্রতিবেদন অনুসারে <span class="printDocsFullBn">__________</span> ও অন্যান্য প্রাসঙ্গিক নথি যাচাই করিয়া দেখা গেল যে, <span class="printReferenceClauseBn">__________</span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">__________</strong> অনুযায়ী তিনি <span class="printSchoolBn">__________</span> বিদ্যালয়ে <span class="printVacancyBn">__________</span> <span class="printPostBn">__________</span> শূন্যপদে <strong class="printDesigBn">__________</strong> পদে [বিষয়: <span class="printSubjectBn">__________</span>, বিভাগ: <span class="printGroupBn">__________</span>, স্তর: <span class="printSectionBn">__________</span>, মাধ্যম: <span class="printMediumBn">__________</span>] যথাযথভাবে নিযুক্ত হইয়াছেন।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printHoiBn">__________</span> কর্তৃক পেশকৃত যোগদানপত্র ও অন্যান্য কাগজপত্র যাচাই করিয়া সঠিক পাওয়া গেল।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">অতএব <strong class="printAppDoj">__________</strong> তারিখ হইতে উক্ত পদে তাঁর যোগদান গ্রহণ ও অনুমোদন করা হইল। জেলা বিদ্যালয় পরিদর্শক (মাঃ শিঃ), <span class="printDiBn">__________</span>-এর নিকট হইতে তাঁর নিয়োগের অনুমোদন লাভের জন্য প্রয়োজনীয় ব্যবস্থা গ্রহণ করিতে <span class="printHoiBn">__________</span>-কে ক্ষমতা প্রদান করা হইল।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printCondBn"></span></p><div style="display:flex; justify-content:flex-end; margin-top:34px;"><div style="width:55%; text-align:center;"><p style="margin:0;">----------------------------------------</p><p style="margin:0; font-weight:bold;">প্রশাসক<br><span class="printSchoolBn">__________</span></p></div></div></div>
+<div id="bengaliMcResSection" style="display:none; page-break-before:always; break-before:page;"><h3 style="text-align:center; font-weight:bold; margin:0 0 8px; text-decoration:underline; font-size:1.1rem;" id="printBengaliMcHeading">ম্যানেজিং কমিটির সভার প্রস্তাব / রেজোলিউশন</h3><div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:bold;"><span>রেজোলিউশন নং: ____________________</span><span>তারিখ: ____________________</span></div><p style="margin:0 0 6px;">সভার স্থান: ____________________ &nbsp; সময়: ____________</p><p style="margin:0 0 6px;">সভাপতি: ____________________</p><p style="font-weight:bold; margin:8px 0 4px;">উপস্থিত সদস্যবৃন্দ:</p><table style="width:100%; border-collapse:collapse; margin-bottom:10px;"><tr><th style="border:1px solid #000; padding:3px;">ক্রমিক</th><th style="border:1px solid #000; padding:3px;">নাম</th><th style="border:1px solid #000; padding:3px;">পদ</th><th style="border:1px solid #000; padding:3px;">স্বাক্ষর</th></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">1</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">2</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">3</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">4</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">5</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr><tr><td style="border:1px solid #000; padding:5px; text-align:center;">6</td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td><td style="border:1px solid #000;"></td></tr></table><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><strong>আলোচ্য বিষয়:</strong> <strong class="printNameBn">__________</strong>-এর <span class="printDesigBn">__________</span> পদে যোগদান গ্রহণ ও অনুমোদন।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><strong>প্রস্তাব:</strong> <span class="printHoiBn">__________</span>-এর প্রতিবেদন, যোগদানপত্র, <span class="printDocsFullBn">__________</span> পরীক্ষা ও পর্যবেক্ষণপূর্বক সর্বসম্মতিক্রমে প্রস্তাব গৃহীত হইল যে—</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printReferenceClauseBn">__________</span> এবং পশ্চিমবঙ্গ কেন্দ্রীয় স্কুল সার্ভিস কমিশনের সুপারিশপত্র স্মারক নং <strong class="printSscMemo">__________</strong> অনুযায়ী <strong class="printNameBn">__________</strong>, পিতা/স্বামী: <span class="printFatherBn">__________</span>, গ্রাম: <span class="printAppVill">__________</span>, পোঃ <span class="printAppPO">__________</span>, থানা: <span class="printAppPS">__________</span>, জেলা: <span class="printAppDist">__________</span>, পিন: <span class="printAppPIN">__________</span>-কে <span class="printSchoolBn">__________</span> বিদ্যালয়ে <span class="printVacancyBn">__________</span> <span class="printPostBn">__________</span> শূন্যপদে <strong class="printDesigBn">__________</strong> পদে [বিষয়: <span class="printSubjectBn">__________</span>, বিভাগ: <span class="printGroupBn">__________</span>, স্তর: <span class="printSectionBn">__________</span>, মাধ্যম: <span class="printMediumBn">__________</span>] <strong class="printAppDoj">__________</strong> তারিখে <span class="printJoiningTime">__________</span> ঘটিকায় যোগদান করিতে দেওয়া হইল এবং যোগদান অনুমোদন করা হইল।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;">জেলা বিদ্যালয় পরিদর্শক (মাঃ শিঃ), <span class="printDiBn">__________</span>-এর নিকট হইতে নিয়োগের অনুমোদনের জন্য প্রয়োজনীয় কাগজপত্র প্রেরণের নিমিত্ত <span class="printHoiBn">__________</span>-কে সর্বসম্মতিক্রমে ক্ষমতা প্রদান করা হইল।</p><p style="text-align:justify; text-indent:30px; line-height:1.55; margin-bottom:10px;"><span class="printCondBn"></span></p><div style="display:flex; justify-content:flex-end; margin-top:34px;"><div style="width:55%; text-align:center;"><p style="margin:0;">----------------------------------------</p><p style="margin:0; font-weight:bold;"><span id="printBengaliSignatoryTitle">সভাপতি / সম্পাদক, ম্যানেজিং কমিটি</span><br><span class="printSchoolBn">__________</span></p></div></div></div>
+</div>
+</div>
 </div>
 
 
@@ -2134,23 +2122,21 @@
         renderReferenceClauses(orderAuthData);
 
         // Dynamic HOI Report / English Order vs Bengali MC Resolution Toggle
-        const engSection = document.getElementById('englishAdminOrderSection');
-        const benSection = document.getElementById('bengaliMcResSection');
-
-        if (adminStatusVal === 'Managing Committee') {
-            engSection.style.display = 'none';
-            benSection.style.display = 'block';
-            document.getElementById('printBengaliMcHeading').innerText = 'ম্যানেজিং কমিটির সভার প্রস্তাব / রেজোলিউশন';
-            document.getElementById('printBengaliSignatoryTitle').innerText = 'সভাপতি / সম্পাদক, ম্যানেজিং কমিটি';
-        } else if (adminStatusVal === 'Ad-hoc Committee') {
-            engSection.style.display = 'none';
-            benSection.style.display = 'block';
-            document.getElementById('printBengaliMcHeading').innerText = 'অ্যাডহক কমিটির সভার প্রস্তাব / রেজোলিউশন';
-            document.getElementById('printBengaliSignatoryTitle').innerText = 'সভাপতি / সম্পাদক, অ্যাডহক কমিটি';
-        } else { // Administrator
-            engSection.style.display = 'block';
-            benSection.style.display = 'none';
-        }
+        const isAdmin = adminStatusVal === 'Administrator';
+        const show = (id, on) => document.getElementById(id).style.display = on ? 'block' : 'none';
+        show('englishAdminOrderSection', isAdmin);
+        show('bengaliAdminOrderSection', isAdmin);
+        show('englishMcResSection', !isAdmin);
+        show('bengaliMcResSection', !isAdmin);
+        const lang = document.getElementById('hoiLang').value;
+        show('enDocPage', lang !== 'bn');
+        show('bnDocPage', lang !== 'en');
+        document.getElementById('bnDocPage').style.pageBreakBefore = lang === 'both' ? 'always' : 'auto';
+        const adhoc = adminStatusVal === 'Ad-hoc Committee';
+        document.getElementById('printBengaliMcHeading').innerText = (adhoc ? 'অ্যাডহক কমিটি' : 'ম্যানেজিং কমিটি') + 'র সভার প্রস্তাব / রেজোলিউশন';
+        document.getElementById('printBengaliSignatoryTitle').innerText = 'সভাপতি / সম্পাদক, ' + (adhoc ? 'অ্যাডহক কমিটি' : 'ম্যানেজিং কমিটি');
+        document.getElementById('printEnglishMcHeading').innerText = 'Resolution of the ' + (adhoc ? 'Ad-hoc' : 'Managing') + ' Committee';
+        document.getElementById('printEnglishSignatoryTitle').innerText = 'President / Secretary, ' + (adhoc ? 'Ad-hoc' : 'Managing') + ' Committee';
 
         setTxt('printDiDistrict', document.getElementById('diDistrict').value);
         setTxt('printIosmsCode', document.getElementById('iosmsCode').value);
@@ -2207,6 +2193,27 @@
         setTxt('printTransferClause', isSpecial ? `in respect of ${pronounPoss} new appointment.` : `which has been duly transferred from ${pronounPoss} earlier school .`);
         document.querySelectorAll('.printDocsBn').forEach(e => e.innerText = isSpecial ? 'পুলিশ ভেরিফিকেশন রোল (PVR) ও মেডিকেল ফিটনেস সার্টিফিকেট' : 'ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)');
         updateDeadline();
+
+        // Bengali values (a Bengali box, when filled, wins over the English value)
+        const bnMap = {'Assistant Teacher':'সহকারী শিক্ষক','Special Education Teacher':'বিশেষ শিক্ষক (Special Education Teacher)','Headmaster':'প্রধান শিক্ষক','Headmistress':'প্রধান শিক্ষিকা','Teacher-In-Charge':'ভারপ্রাপ্ত প্রধান শিক্ষক','Clerk':'করণিক','Group-D Staff':'গ্রুপ-ডি কর্মী','Librarian':'গ্রন্থাগারিক','Assistant Headmaster (AHM)':'সহকারী প্রধান শিক্ষক','Bengali Medium':'বাংলা','English Medium':'ইংরেজি','Santali Medium':'সাঁওতালি','Hindi Medium':'হিন্দি','Urdu Medium':'উর্দু','Upper Primary Level':'উচ্চ প্রাথমিক','Secondary [IX-X]':'মাধ্যমিক [IX-X]','Higher Secondary Level':'উচ্চ মাধ্যমিক','Language Group':'ভাষা','Science & Math Group':'বিজ্ঞান ও গণিত','Social Science Group':'সমাজবিজ্ঞান','Not Applicable':'প্রযোজ্য নয়','Bankura':'বাঁকুড়া'};
+        const bn = x => bnMap[x] || x;
+        setTxt('printNameBn', v('staffNameBn') || v('staffName'));
+        setTxt('printFatherBn', v('fatherNameBn') || v('fatherName'));
+        setTxt('printSchoolBn', v('padNameBn') || schoolNameVal);
+        setTxt('printAddrBn', v('schoolAddressBn') || schoolAddrVal);
+        setTxt('printDesigBn', bn(effectiveDesignation));
+        setTxt('printSubjectBn', v('subjectName'));
+        setTxt('printGroupBn', bn(effectiveAcademicGroup));
+        setTxt('printSectionBn', bn(effectiveAcademicSection));
+        setTxt('printMediumBn', bn(effectiveMediumLang));
+        setTxt('printDiBn', bn(v('diDistrict')));
+        setTxt('printHoiBn', bn(v('hoiStatus')));
+        setTxt('printPostBn', isSpecial ? 'অনুমোদিত' : 'স্থায়ী');
+        setTxt('printDocsFullBn', isSpecial ? 'পুলিশ ভেরিফিকেশন রোল (PVR), মেডিকেল ফিটনেস সার্টিফিকেট ও প্রযোজ্য ক্ষেত্রে ছাড়পত্র (Release Order) / পদত্যাগ গ্রহণপত্র' : 'ছাড়পত্র (Release Order), সার্ভিস বুক ও এল.পি.সি (LPC)');
+        const vt = v('vacancyType'), who = [v('replacedStaffName'), v('replacedStaffDetails')].filter(Boolean).join(' ; ');
+        const vBn = {transfer:'-এর বদলিজনিত', resignation:'-এর পদত্যাগজনিত', retirement:'-এর অবসরজনিত', death:'-এর প্রয়াণজনিত'};
+        setTxt('printVacancyBn', vt === 'manual' ? (v('manualVacancyTextBn') || v('manualVacancyText')) : vt === 'fresh_post' ? 'নতুন অনুমোদিত পদজনিত' : who + vBn[vt]);
+        document.querySelectorAll('.printCondBn').forEach(e => e.innerText = isSpecial ? `শর্ত: এই নিয়োগ সাময়িক (Provisional) ও বদলিযোগ্য; ${v('confirmRule') || '__________'} অনুযায়ী স্থায়ীকরণের আদেশ পরে জারি হবে।` : '');
 
         // Vacancy Formatted Text
         const vacancyFormatted = getVacancyTextFormatted();
@@ -2382,7 +2389,7 @@
         if (!data || typeof data.fields !== 'object' || !data.fields) throw new Error('No "fields" section found.');
         const f = data.fields;
         // Clear the previous person's details so two records never mix
-        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignWefDate','resignReason','resignPrevPost','resignPrevHoiOther','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle'];
+        const personal = ['staffName','fatherName','dob','doj','joiningTime','ageOnDoj','empMobile','iosmsCode','hoiForwardingMemo','replacedStaffName','replacedStaffDetails','manualVacancyText','resignLetterDate','resignEffDate','resignWefDate','resignReason','resignPrevPost','resignPrevHoiOther','resVillage','resPO','resPS','resDistrict','resPIN','sscMemo','wbbseMemo','presidentOrderNo','administratorOrderNo','secretaryOrderNo','othersOrderNo','diMemo','prevExp','rciRegNo','rciBarcode','category','eduQual','profQual','prevCircle','staffNameBn','fatherNameBn','schoolAddressBn','manualVacancyTextBn'];
         for (let i = 1; i <= 5; i++) personal.push(`q${i}_yr`, `q${i}_div`, `q${i}_sub`);
         const set = () => formFields().forEach(e => {
             if (e.id in f) { if (e.type === 'checkbox') e.checked = !!f[e.id]; else e.value = f[e.id]; }
